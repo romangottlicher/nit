@@ -1,0 +1,3035 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Přetržená nit</title>
+<meta name="claude:search" content="Třídní dějepisná hra v češtině o průmyslové revoluci v Anglii 1833–1853. Každý žák hraje na svém mobilu jednoho člena dělnické rodiny: v rychlé směně u spřádacího stroje klepáním navazuje přetržené nitě, z výsledků se počítá mzda rodiny a rodina pak hlasuje, koho pošle do práce a koho podpoří. Projektor ukazuje steampunkové tovární město s mosaznými ozubenými koly, potrubím a šesti domy spojenými nitěmi. Obsahuje animovanou předehru se zvukem, doslovné prameny a závěrečné hlasování o tom, proč sílili socialisté a komunisté.">
+<style>
+:root{color-scheme:light;--brick:#b8361f;--ink:#1c1210;--soft:#f4ece9;--turq:#16b5a4;--sun:#ffc62b;--ok:#0f7a4b;--bad:#b3170c;--slab:"Alfa Slab One",Rockwell,Georgia,serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:#2a201b;color:var(--ink);font:16px/1.4 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--slab);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}p{margin:0}
+button,select,input{font:inherit;color:inherit;min-height:44px}button,select{cursor:pointer}:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}[hidden]{display:none!important}
+.go{background:var(--ink);color:#fff;border:0;border-radius:6px;padding:.5em 1.3em;font-weight:800;font-size:1.1em}.go:hover{background:#4a2a22}.go:disabled{opacity:.4;cursor:default}
+.gh{background:none;border:2px solid currentColor;border-radius:6px;padding:.2em .8em;font-weight:700}.up{color:var(--ok)}.dn{color:var(--bad)}.nw{white-space:nowrap}
+svg.i{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* projektor */
+#app{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr)}#proj{container-type:inline-size;min-height:100%;display:grid}
+#in{font-size:clamp(15px,1.3cqw,26px);display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:.2em 1.2em;color:#fff;padding:.4em max(1.2cqw,16px);background:radial-gradient(circle at 50% 50%,#ffe2a0 0 1px,#a87430 1.500px 2.500px,#0000 3px) 0 100%/30px 8px repeat-x,linear-gradient(#4a3f39,#241c18);border-bottom:3px solid #c08a3a}header h1{font-size:1.55em;color:#ffdf9c}header .gh{border-color:#c08a3a}#rd{font-weight:700;flex:1 1 8em}#hd{display:flex;gap:.5em;flex-wrap:wrap}header .gh{font-size:.85em}
+main{display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);min-height:0}
+#sc{position:relative;overflow:hidden;background:#2a2433;min-height:0}#sc canvas{position:absolute;inset:0;width:100%;height:100%}#sc svg{position:absolute;inset:0;width:100%;height:100%}
+#sc text{font:400 9px var(--slab);text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#1c1210;stroke-width:2.4px;stroke-linejoin:round}#sc .hod,#sc .tit{fill:#2a1608;stroke:#ffe9b4;stroke-width:.9px}#sc .hod{font-size:23px}#sc .tit{font-size:21px}#sc .nt{fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round}#sc .nn{stroke-dasharray:300;animation:na 1.6s ease-out both}@keyframes na{from{stroke-dashoffset:300}}
+#pan{background:#fff;padding:clamp(16px,1.7cqw,36px);overflow:auto;display:flex;flex-direction:column;gap:.6em}
+#pan h2{font-size:clamp(28px,3.1cqw,62px)}#pan h3{font-size:1.2em}.lead{font-size:1.14em;max-width:62ch}.sm{font-size:.86em}
+.act{margin-top:auto;display:flex;flex-wrap:wrap;gap:.6em;align-items:center}#pan>.act{position:sticky;bottom:calc(-1*clamp(16px,1.7cqw,36px));padding-block:.5em;background:#fff;z-index:2}
+.src{background:var(--soft);padding:.7em 1em .8em;display:grid;gap:.25em}.src q{font-size:1.12em;font-weight:700;line-height:1.28;quotes:"„" "“"}.src i{font-size:.86em;line-height:1.3}.src small{font-size:.8em}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17em),1fr));gap:.6em}
+.ask{font-weight:700;color:var(--brick)}
+#tm{font:400 clamp(44px,6cqw,120px)/.95 var(--slab);font-variant-numeric:tabular-nums}#tm.low{color:var(--bad)}.tmr{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .9em}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:.6em}.tri>div{background:var(--soft);padding:.6em .8em .7em;display:grid;gap:.3em;align-content:start;line-height:1.28}.tri h3{font-size:1.25em}.tri q{font-weight:700;quotes:"„" "“"}.tri small{font-size:.78em}
+.fam{display:inline-flex;align-items:center;justify-content:center;padding:.15em .5em;font-weight:800;white-space:nowrap}
+.rv{display:grid;gap:.26em}.rv>div{display:grid;grid-template-columns:7.6em minmax(0,1fr) auto;gap:.7em;align-items:center;background:var(--soft);line-height:1.2;padding-right:.6em}.rv .fam{align-self:stretch;justify-content:start}.rv span{padding:.22em 0}.rv b.n{font-family:var(--slab);font-weight:400;font-size:1.15em}
+.rv mark{background:var(--bad);color:#fff;padding:0 .4em;font-weight:700}
+.bs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20em),1fr));gap:.4em 1.4em}.bs>div{display:grid;grid-template-columns:7.6em minmax(0,1fr) 3.4em;gap:.7em;align-items:center}.bs .tr{height:1.7em;background:var(--soft);position:relative;overflow:hidden;display:flex}.bs u{display:block;text-decoration:none;transition:width .8s}.bs strong{font:400 1.25em/1 var(--slab);text-align:end}
+.md{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6em}.md button{border:0;border-radius:6px;padding:.7em .8em;text-align:start;line-height:1.2}.md b{display:block;font-size:1.12em}.md button:hover{filter:brightness(.95)}
+.ru{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5em 1.4em}.ru p{line-height:1.3}
+.set{display:flex;flex-wrap:wrap;gap:.1em 1em;align-items:center}.set label{display:flex;align-items:center;gap:.4em;min-height:44px;font-weight:700}.set input{width:1.3em;height:1.3em;min-height:0;accent-color:var(--brick)}select,input[type=text]{border:2px solid var(--ink);border-radius:6px;background:#fff;padding:0 .5em}input[type=text]{width:100%}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}details li{max-width:78ch;margin:.25em 0}details ul{margin:.2em 0;padding-left:1.2em}
+.lob{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:1.2em;align-items:start}#qr svg{width:100%;height:auto;display:block}
+.lf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.45em}.lf>div{padding:.4em .7em;line-height:1.2}.lf b{display:block}.lf.six{grid-template-columns:repeat(6,minmax(0,1fr))}.six>div{font-size:.86em;padding:.3em .5em}
+.man{display:grid;gap:.3em}.man>div{display:flex;flex-wrap:wrap;gap:.3em .6em;align-items:center;background:var(--soft);padding-right:.5em}.man .fam{align-self:stretch;width:7.6em;justify-content:start}.sg{display:flex;flex-wrap:wrap;gap:.2em}.sg button{border:0;border-radius:5px;background:#fff;font-weight:700;padding:0 .6em}.sg [aria-pressed=true]{background:var(--ink);color:#fff}
+.vb{display:grid;gap:.5em}.vb>div{display:grid;grid-template-columns:9em minmax(0,1fr) 2em;gap:.7em;align-items:center}.vb .dt{display:flex;flex-wrap:wrap;gap:.22em;min-height:1.9em;align-items:center}.vb .dt i{width:1.5em;height:1.5em;border:2px solid var(--ink);animation:in .3s both}.vb strong{font:400 1.7em/1 var(--slab);text-align:end}@keyframes in{from{transform:scale(0)}}.vb small{margin-left:.5em}
+.tl{display:grid;gap:.45em}.tl>div{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:.8em;align-items:baseline;line-height:1.3}.tl b{font:400 1.2em/1 var(--slab);color:var(--brick)}
+ol.q{margin:0;padding-left:1.3em;font-size:1.06em;font-weight:700;display:grid;gap:.3em}
+#kip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5em;background:#fff;padding:.5em max(1.2cqw,16px) .6em;border-top:3px solid #c08a3a}#in.tit #kip{display:none}@container (min-width:861px){#in.tit main{grid-template-columns:minmax(0,47fr) minmax(0,53fr)}}
+.kc h3{padding:.25em .5em;font-size:1em;white-space:nowrap;text-align:center}.kc .z{display:flex;gap:2px;margin:.35em 0 .2em}.kc .z i{flex:1;height:.75em;background:#e6dcd8}.kc .z i.on{background:var(--brick)}.kc.lo .z i.on{background:var(--ink)}.kc p{display:flex;flex-wrap:wrap;gap:0 .8em;justify-content:space-between;font-weight:700;font-size:.92em}
+#try{background:#5e1a0e;padding:14px;display:grid;align-content:start;gap:10px;color:#fff}#tabs{display:flex;flex-wrap:wrap;gap:6px}#tabs button{border:0;border-radius:5px;padding:0 .7em;font-weight:700;color:var(--ink);opacity:.6}#tabs [aria-pressed=true]{opacity:1;outline:3px solid #fff}
+#dev{border:10px solid #120a08;border-radius:30px;overflow:auto;background:#fff;height:min(690px,calc(100vh - 130px));min-height:430px}
+.pick button:disabled{opacity:.45;cursor:default}
+/* předehra */
+#film{position:fixed;inset:0;z-index:50;background:#0c0705;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;justify-items:center}
+#fo{position:relative;width:min(100vw,calc((100vh - max(172px,24vh))*16/9));aspect-ratio:16/9;container-type:inline-size}#fc{width:100%;height:100%;display:block}
+#fn{position:absolute;left:3cqw;top:8.4cqw;color:var(--ink);font:400 4.6cqw/1 var(--slab);padding:.22em .5em .26em;box-shadow:0 0 0 .5cqw #1c1210,0 0 0 .9cqw #c08a3a}
+#fs{margin:0;align-self:center;text-align:center;padding:.3em 20px;max-width:46ch;font-weight:700;font-size:clamp(18px,min(2.7vw,4.4vh),46px);line-height:1.22;text-wrap:balance}#fs small{display:block;font-weight:400;font-size:.56em;opacity:.85;margin-top:.25em}
+#fbar{width:100%;height:4px;background:#3a2a20}#fg{display:block;height:100%;background:#d9a650}#fb{display:flex;flex-wrap:wrap;justify-content:center;gap:.4em;padding:8px}#fb .gh{font-size:15px;border-color:#c08a3a}
+#ft{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:3cqw;text-align:center}#ft h2{font-size:10.5cqw;color:#ffdf9c}#ft div{display:flex;flex-wrap:wrap;gap:.6em;justify-content:center}#ft .go{background:#d9a650;color:var(--ink)}
+/* mobil */
+body.pm{background:#fff}#pm{min-height:100%;height:100%}
+.ph{background:#fff;font-size:17px;display:flex;flex-direction:column;min-height:100%;color:var(--ink)}.ph .top{padding:12px 16px 10px;display:grid;gap:3px}.ph .top h2{font-size:25px}.ph .st{display:flex;gap:14px;flex-wrap:wrap;font-weight:800}
+.ph .bd{padding:14px 16px 24px;display:grid;gap:12px;align-content:start;flex:1}.ph .bd h2{font-size:26px}.ph .bd h3{font-size:18px}.ph .go{width:100%;min-height:56px;font-size:19px}
+.ph .big{display:grid;gap:8px}.ph .big button{text-align:start;border:2.5px solid var(--ink);border-radius:8px;background:#fff;padding:9px 12px;line-height:1.22}.ph .big b{display:block;font-size:18px}.ph .big small{font-size:14px;display:block}.ph .big [aria-pressed=true]{background:var(--ink);color:#fff}.ph .big .r{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ph .pre{background:var(--soft);padding:10px 14px;display:grid;gap:3px}.ph .pre div{display:flex;justify-content:space-between;gap:10px}.ph .pre .t{border-top:2px solid var(--ink);padding-top:4px;margin-top:3px;font-weight:800}
+.ph .pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ph .pick button{border:0;border-radius:8px;padding:10px;font-weight:800;min-height:84px;line-height:1.2}.ph .pick small{display:block;font-weight:400}.ph .msg{font-weight:700}
+/* směna */
+.sh{height:100%;min-height:400px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#1b1719;color:#fff;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;overflow:hidden}
+.sh .inf{display:grid;gap:6px;padding:10px 14px}.sh .r{display:flex;justify-content:space-between;font-weight:800}.sh .day{height:8px;background:#443a3d}.sh .day i{display:block;height:100%;background:var(--sun);width:0}
+.sh .st6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:0 6px}.sh .st6 button{border:0;border-radius:0;background:#2b2427;padding:0;position:relative;overflow:hidden;touch-action:none}
+.sh .st6 b{position:absolute;left:50%;top:0;bottom:46px;width:6px;margin-left:-3px;background:repeating-linear-gradient(180deg,#fff 0 14px,#cfc4bd 14px 20px);animation:ni .35s linear infinite}@keyframes ni{to{background-position:0 20px}}
+.sh .st6 u{position:absolute;left:18%;right:18%;bottom:8px;height:40px;background:linear-gradient(90deg,#8a5a34,#d69a63 45%,#7a4c2a);border-radius:4px}
+.sh .st6 .x{background:var(--brick)}.sh .st6 .x b{bottom:auto;height:26%;animation:tr .12s linear infinite alternate}@keyframes tr{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}.sh .st6 .x::after{content:"";position:absolute;left:50%;bottom:46px;width:6px;margin-left:-3px;height:16%;background:#fff;transform:rotate(8deg)}
+.sh .st6 .x em{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--sun);transform-origin:0 0;animation:ca linear both}@keyframes ca{to{transform:scaleX(0)}}
+.sh .st6 .ok{background:#0d7f72}.sh .st6 .no{background:#000}.sh .st6 .no b{opacity:.15}
+.sh .hl{min-height:58px;padding:8px 14px 14px;font-weight:700;text-align:center;font-size:18px}.sh .cd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:#1b1719f2;text-align:center;padding:20px;z-index:3}.sh .cd strong{font:400 96px/1 var(--slab)}.sh .stop b{animation-play-state:paused}
+.sh .tma{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2;animation:un 5.5s ease-in-out infinite}@keyframes un{0%,62%{opacity:0}72%,84%{opacity:.86}94%{opacity:0}}
+@media(min-width:1000px){html,body,#app,#proj{height:100%}#app.t{grid-template-columns:minmax(0,1fr) 376px}#in{height:100%}#pan{min-height:0}#try{overflow:auto}}
+@container (max-width:860px){main{grid-template-columns:minmax(0,1fr)}#sc{height:min(74cqw,460px)}#kip{grid-template-columns:repeat(3,minmax(0,1fr))}.md{grid-template-columns:minmax(0,1fr)}}
+@container (max-width:560px){.ru,.lob{grid-template-columns:minmax(0,1fr)}.lob #qr{max-width:240px}#kip,.lf,.lf.six{grid-template-columns:repeat(2,minmax(0,1fr))}.rv>div,.bs>div{grid-template-columns:minmax(0,1fr) auto}.rv .fam{grid-column:1/-1}.bs .fam{grid-column:1/-1;justify-content:start}.vb>div{grid-template-columns:minmax(0,1fr) 2em}.vb>div>b{grid-column:1/-1}.tl>div{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-m" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#dfe4e8" stroke="#1c1210" stroke-width="2"/><path d="M15.500 8.500q-1-2-3.500-2-3.200 0-3.200 2.600T12 12t3.300 3-3.300 2.600q-2.800 0-3.700-2.100" fill="none" stroke="#1c1210" stroke-width="2" stroke-linecap="round"/></symbol>
+<symbol id="i-z" viewBox="0 0 24 24"><path d="M12 21Q2 14 2 8.500 2 3 7 3q3.500 0 5 3.200Q13.500 3 17 3q5 0 5 5.500Q22 14 12 21z" fill="#b8361f" stroke="#1c1210" stroke-width="1.800"/></symbol>
+<symbol id="i-n" viewBox="0 0 24 24"><path d="M6 3h12v4H6zM6 17h12v4H6z" fill="#c98a52" stroke="#1c1210" stroke-width="1.600"/><path d="M8 7h8v10H8z" fill="#fff" stroke="#1c1210" stroke-width="1.600"/><path d="M8 10h8M8 12.500h8M8 15h8M16 12.500q6 0 6 8" fill="none" stroke="#1c1210" stroke-width="1.300"/></symbol>
+</svg>
+<div id="app"><div id="proj"><div id="in">
+<header><h1>Přetržená nit</h1><span id="rd"></span><div id="hd"><button class="gh" id="undo">Zpět</button><button class="gh" id="zv">Vypnout zvuk</button><button class="gh" id="full">Celá obrazovka</button><button class="gh" id="new">Nová hra</button></div></header>
+<main><div id="sc"><canvas id="cv"></canvas><svg id="ov" role="img" aria-label="Tovární město se šesti domy. Bílé nitě spojují rodiny, které si pomáhají."></svg></div><section id="pan" aria-live="polite"></section></main>
+<div id="kip"></div></div></div>
+<aside id="try" hidden><b>Mobil jednoho žáka (na zkoušku)</b><div id="tabs"></div><div id="dev"></div></aside></div>
+<div id="film" role="dialog" aria-label="Předehra" hidden><div id="fo"><canvas id="fc" width="1280" height="720"></canvas><b id="fn" hidden></b><div id="ft" hidden><h2>Přetržená nit</h2><div><button class="go" id="fz">Pokračovat do hry</button><button class="gh" id="fw">Pustit znovu</button></div></div></div><p id="fs"></p><div id="fbar"><i id="fg"></i></div><div id="fb"><button class="gh" id="fp">Pauza</button><button class="gh" id="fd">Další scéna</button><button class="gh" id="fm">Vypnout zvuk</button><button class="gh" id="fv">Celá obrazovka</button><button class="gh" id="fx">Zavřít</button></div></div>
+<!-- Generátor QR kódu: qrcode-generator 1.4.4, Kazuhiko Arase, licence MIT -->
+<script>
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(row * cellSize, col * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
+
+(function (factory) {
+  if (typeof define === 'function' && define.amd) {
+      define([], factory);
+  } else if (typeof exports === 'object') {
+      module.exports = factory();
+  }
+}(function () {
+    return qrcode;
+}));
+
+</script>
+<script>
+{
+// ---------- PRAVIDLA HRY ----------
+const K=['hart','barn','kell','coop','dunn','mars'];
+const MAXM=15,MAXZ=10;
+// mz = nejvyšší mzda živitele za týden, m = úspory, z = zdraví (všechno v šilincích a bodech pro hru). Náklady se počítají podle toho, kolik je doma lidí (funkce doma).
+const P={
+ hart:{j:'Hartleyovi',s:'Hartley',c:'#ffc62b',mz:14,m:7,z:8,v:'Mzda otce',kdo:'Bývali to ruční tkalci a pány svého času. Stroje ale tkají levněji.',cl:[['John','otec'],['Ann','matka'],['Mary','12 let'],['Tom','8 let'],['Martha','babička'],['Will','strýc'],['Jane','teta'],['Joe','bratranec']]},
+ barn:{j:'Barnesovi',s:'Barnes',c:'#9ad33f',mz:16,m:5,z:10,v:'Mzda otce',kdo:'Přišli z vesnice. Jsou zdraví, ale příbuzní zůstali dva dny cesty daleko.',cl:[['Robert','otec'],['Betty','matka'],['Peter','12 let'],['Lucy','8 let'],['Hannah','teta'],['Jack','strýc'],['Nell','sestřenice'],['Ben','bratranec']]},
+ kell:{j:'Kellyovi',s:'Kelly',c:'#ff9a4a',mz:16,m:4,z:9,v:'Mzda otce',kdo:'Připluli z Irska s jedním uzlem. Ve městě skoro nikoho neznají.',cl:[['Patrick','otec'],['Bridget','matka'],['Nora','12 let'],['Michael','8 let'],['Rose','teta'],['Daniel','strýc'],['Maggie','sestřenice'],['Owen','bratranec']]},
+ coop:{j:'Cooperovi',s:'Cooper',c:'#8fb8ff',mz:18,m:8,z:7,v:'Mzda otce',kdo:'Otec je zkušený přadlák a vydělává víc než ostatní. Už ale kašle.',cl:[['Henry','otec'],['Sarah','matka'],['Alice','12 let'],['George','8 let'],['Agnes','babička'],['Frank','strýc'],['Emma','teta'],['Harry','bratranec']]},
+ dunn:{j:'Dunnovi',s:'Dunn',c:'#ff93bb',mz:11,m:6,z:8,v:'Mzda matky',kdo:'Otec zemřel. Do továrny chodí matka a nejstaršímu Samovi je čtrnáct.',cl:[['Ellen','matka'],['Sam','14 let'],['Kate','12 let'],['Ned','8 let'],['Ruth','babička'],['Jim','bratranec'],['Polly','sestřenice'],['Dick','soused']]},
+ mars:{j:'Marshovi',s:'Marsh',c:'#4fd6c6',mz:16,m:7,z:7,v:'Mzda otce',kdo:'Ve městě žijí od narození. Znají sousedy a babička pohlídá děti.',cl:[['Edward','otec'],['Susan','matka'],['Jenny','12 let'],['Charlie','8 let'],['Dorothy','babička'],['Albert','strýc'],['Fanny','teta'],['Billy','bratranec']]}};
+const NIT0=[['hart','coop'],['mars','coop'],['mars','dunn'],['hart','mars']];
+const families=()=>Object.fromEntries(K.map(k=>[k,{n:5,m:P[k].m,z:P[k].z,spo:0,dru:0,ch:0,log:[]}]));
+const nitky=(nit,k)=>nit.filter(x=>x.includes(k)).length;
+// Kolik týdně stojí život: jídlo pro dospělého, jídlo pro dítě, bydlení (nájem, uhlí a svíčky). PRIV = kolik si přivydělá babička, strýc a další dospělí.
+const DOSP=4,DITE=2,BYDL=8,PRIV=4;
+// Kdo bydlí doma, když má rodina n lidí: první jsou rodiče a děti, pak ostatní příbuzní
+function doma(k,n){n=n||5;const c=P[k].cl.slice(0,n),de=c.filter(x=>/let$/.test(x[1])).length,da=c.length-de;return{n:c.length,da,de,ji:da*DOSP+de*DITE,pri:c.slice(4).map(x=>x[0])}}
+const slD=n=>n+(n===1?' dospělý':n<5?' dospělí':' dospělých'),slI=n=>n+(n===1?' dítě':n<5?' děti':' dětí'),lidi=d=>slD(d.da)+(d.de?', '+slI(d.de):'');
+// Koho může rodina poslat za výdělkem: s = šilinky, z = kolik to stojí zdraví
+function cleni(k,r,ST,n){
+  let a=k==='dunn'?[{j:'Sam, 14 let',s:6,z:1},{j:'Kate, 12 let',s:5,z:1},{j:'Ned, 8 let',s:2,z:2}]
+    :[{j:P[k].cl[1][0]+', matka',s:7,z:1},{j:P[k].cl[2].join(', '),s:5,z:1},{j:P[k].cl[3].join(', '),s:2,z:2}];
+  if(r===1)a=a.map(x=>({...x,s:Math.ceil(x.s*2/3)}));
+  if(r===2)a=a.map((x,i)=>({...x,z:ST.des?0:1}));
+  if(r===3)a=k==='dunn'?[{j:'Ellen pere prádlo',s:4,z:1},{j:'Sam nosí uhlí',s:3,z:1}]:[{j:P[k].cl[1][0]+' pere prádlo',s:4,z:1},{j:P[k].cl[2][0]+' dělá posluhu',s:2,z:1}];
+  if(n===3&&r<3)a=a.slice(0,2);
+  return a}
+const CENA={des:1,spo:1,cha:1,dru:2},DAR=2;
+const clean=(o,k,r)=>{o=o||{};const w=cleni(k,r,{}).map((x,i)=>Array.isArray(o.w)&&o.w[i]?1:0),c=VO[r].some(v=>v[0]===o.c)?o.c:VO[r][r===3?1:2][0];return{w,c,d:K.includes(o.d)&&o.d!==k?o.d:''}};
+const VO=[[['des'],['spo'],['nic']],[['cha'],['sta'],['nic']],[['dru'],['kom'],['sam']],[['drz'],['vra'],['odc']]];
+// Řádky týdenního účtu jedné rodiny (bez darů od druhých)
+function ucet(N,k,r,ST,w,o,drzi){
+  const p=P[k],L=[],D=doma(k,N[k].n);let z=0;const add=(t,n)=>{if(n)L.push([t,n])};
+  if(r===1)w=Math.max(0,Math.ceil(w*2/3)-(o.c==='sta'?5:0));
+  if(r===2&&ST.pri)w+=3;
+  if(r===3)w=o.c==='vra'?p.mz-4:0;
+  add(p.v,w);
+  add((D.pri.length>1?'Přivydělají si ':'Přivydělá si ')+D.pri.join(', ').replace(/, ([^,]*)$/,' a $1'),PRIV*D.pri.length);
+  cleni(k,r,ST,N[k].n).forEach((x,i)=>{if(o.w[i]){add(x.j,x.s);z-=x.z}});
+  if(CENA[o.c])add('Příspěvek',-CENA[o.c]);
+  if(o.c==='sam')add('Přesčasy',2);
+  if(o.c==='drz')add('Podpora z jiných měst',Math.min(11,6+Math.max(0,drzi-1)));
+  if(o.c==='odc')add('Výdělek jinde',9);
+  if(r===2&&N[k].spo)add('Podpůrný spolek',4);
+  if(o.d)add('Dar: '+P[o.d].j,-DAR);
+  const ji=D.ji-(N[k].dru?3:0),nd=ji+BYDL;
+  L.push(['Jídlo: '+lidi(D),-ji],['Nájem, uhlí a svíčky',-BYDL]);
+  return{L,z,s:L.reduce((a,x)=>a+x[1],0),nd}}
+const hlad=x=>Math.min(3,Math.ceil(x/5));
+// Vyhodnotí celé kolo: změní N, nit a ST a vrátí, co se komu stalo
+function play(N,nit,r,ST,wage,R){
+  const n={};K.forEach(k=>n[R[k].c]=(n[R[k].c]||0)+1);const c=x=>n[x]||0,msg=[],kdo=x=>K.filter(k=>R[k].c===x);
+  const cut=f=>{for(let i=nit.length-1;i>=0;i--)if(f(nit[i]))nit.splice(i,1)};
+  const link=(a,b)=>{if(a!==b&&!nit.some(x=>x.includes(a)&&x.includes(b)))nit.push([a,b])};
+  if(r===3)cut(x=>x.some(k=>R[k].c==='odc')||(R[x[0]].c==='vra')!==(R[x[1]].c==='vra'));
+  K.forEach(k=>{if(R[k].d)link(k,R[k].d)});
+  ['cha','kom'].forEach(q=>{const a=kdo(q);a.forEach((x,i)=>a.slice(i+1).forEach(y=>link(x,y)))});
+  const o={};
+  K.forEach(k=>{const u=ucet(N,k,r,ST,wage[k],R[k],c('drz')),L=u.L;let z=u.z;
+    K.forEach(x=>{if(R[x].d===k)L.push(['Pomoc: '+P[x].j,DAR])});
+    let b=N[k].m+L.reduce((a,x)=>a+x[1],0),h=0,nt=0;
+    if(b<0){nt=Math.min(-b,2*Math.min(3,nitky(nit,k)));if(nt)L.push(['Jídlo od sousedů',nt]);b+=nt;h=b<0?hlad(-b):0;b=0}
+    z-=h;if(!h&&!R[k].w.some(x=>x))z+=1;if(r)z+=1;
+    let nem=0;if(r===2){nem=N[k].spo?1:2;z-=nem}
+    if(r===1&&R[k].c==='sta'&&c('sta')<4)z-=1;
+    if(r===3&&R[k].c==='odc')z+=1;
+    const m0=N[k].m,z0=N[k].z;let m1=Math.min(MAXM,b),z1=Math.min(MAXZ,z0+z),ch=0;
+    if(z1<=0){ch=1;z1=3;m1=0;N[k].ch++}
+    N[k].m=m1;N[k].z=z1;o[k]={L,w:R[k].w,c:R[k].c,d:R[k].d,h,nt,nem,ch,dm:m1-m0,dz:z1-z0};N[k].log.push({c:R[k].c,w:R[k].w.filter(x=>x).length,h,ch,dz:z1-z0})});
+  K.forEach(k=>{if(o[k].ch)cut(x=>x.includes(k))});
+  if(r===0){ST.des=c('des')>=3?1:0;msg.push(ST.des?'Hnutí za deset hodin sílí. Za dvě kola bude směna kratší.':c('des')?'Za kratší směnu se postavilo málo rodin. Zákon zatím nebude.':'Za kratší směnu se nepostavil nikdo.');
+    if(c('spo')>1){kdo('spo').forEach(k=>N[k].spo=1);msg.push('Podpůrný spolek je založený. V nemoci pomůže svým členům.')}else if(c('spo'))msg.push('Podpůrný spolek se s jedinou rodinou nerozjel.')}
+  if(r===1){if(c('cha'))msg.push(`Petici za volební právo podepsalo rodin: ${c('cha')}. Parlament ji odmítl, ale lidé se při ní poznali.`);
+    ST.pri=c('sta')>=4?1:0;if(c('sta'))msg.push(ST.pri?'Stávka vydržela. Příště mají všichni o 3 šilinky víc, i ti, kdo nestávkovali.':'Stávkovalo málo rodin. Stávkující zatkli nebo vyhodili.');if(!c('cha')&&!c('sta'))msg.push('Nikdo se neozval a mzdy zůstaly, jak byly.')}
+  if(r===2){if(c('dru')>1){kdo('dru').forEach(k=>N[k].dru=1);msg.push('Družstevní obchod funguje. Jeho členy bude jídlo stát o 3 šilinky míň.')}else if(c('dru'))msg.push('Na družstevní obchod je jedna rodina málo.');
+    if(c('kom'))msg.push(`Na schůzi komunistů přišlo rodin: ${c('kom')}. Peníze ani jídlo jim to nedalo, ale nejsou na to samy.`);if(!c('dru')&&!c('kom'))msg.push('Každá rodina se stará sama o sebe.')}
+  if(r===3){ST.vyh=c('drz')>=5?1:0;msg.push(ST.vyh?'Vydrželi jste spolu a majitelé ustoupili. Mzda se zvedá o desetinu.':c('drz')?`Vydrželo jen ${c('drz')} ze 6 rodin. Majitelé neustoupili.`:'Nevydržel nikdo. Majitelé neustoupili.');if(c('vra'))msg.push('Kdo se vrátil ke strojům, přišel o nitě ke stávkujícím.')}
+  return{p:o,msg,n}}
+// Rozhodnutí rodiny z hlasů jednotlivých hráčů: u každé otázky platí většina, při shodě dřívější hlas
+function vetsina(hl,k,r){if(!hl.length)return null;const a=hl.map(o=>clean(o,k,r)),nej=(f,pr)=>{const c={};a.forEach(o=>{const v=f(o);c[v]=(c[v]||0)+1});let b=null;a.forEach(o=>{const v=f(o);if(b===null||c[v]>c[b])b=v});return pr&&c[b]*2<=a.length?'':b};
+  return{w:a[0].w.map((_,i)=>a.filter(o=>o.w[i]).length*2>a.length?1:0),c:nej(o=>o.c),d:nej(o=>o.d,1)}}
+// Rodina, za kterou hraje počítač
+function bot(N,nit,k,r,ST,w){const vah=[{des:.4,spo:.35,nic:.25},{cha:.4,sta:.3,nic:.3},{dru:.45,kom:.2,sam:.35},{drz:.62,vra:.24,odc:.14}][r];let x=Math.random(),c=VO[r][0][0];for(const q in vah){c=q;if((x-=vah[q])<0)break}
+  const o={w:cleni(k,r,ST,N[k].n).map(()=>0),c,d:''},n=o.w.length;for(let i=0;i<n;i++){const u=ucet(N,k,r,ST,w,o,3);if(N[k].m+u.s>=0||(N[k].z<4&&i>0)||i===2&&Math.random()<.5)break;o.w[i]=1}
+  const u=ucet(N,k,r,ST,w,o,3);if(N[k].m+u.s>4&&Math.random()<.6)o.d=K.filter(q=>q!==k).sort((a,b)=>N[a].m+N[a].z-N[b].m-N[b].z)[0];return o}
+
+// ---------- TEXTY A PRAMENY ----------
+const HU='Jane Humphries, Childhood and Child Labour in the British Industrial Revolution, 2010',GH='N. Goose a K. Honeyman (eds.), Childhood and Child Labour in Industrial England, 2013';
+const EV=[
+ {rok:'1833',t:'Ke strojům',d:'Ruční práce už neuživí. V Millbridge rostou přádelny bavlny a platí každý týden. Směna začíná před šestou ráno a trvá přes dvanáct hodin.',
+  cz:'matka si dala záležet, abych byl ráno včas vzhůru, protože tu celou půlkorunu, chudák, moc potřebovala',en:'my mother made it her business to see that I was up in time in the morning, for she wanted, poor soul, the whole half crown badly enough',
+  zd:'Thomas Whittaker, vzpomínky, 1884. V přádelně pracoval, než mu bylo sedm. Půlkoruna byla anglická mince za dva a půl šilinku (1 šilink = 12 pencí). Tolik dostával za týden, za pozdní příchod mu strhli 2 pence.',q:'Proč o práci dítěte píše hlavně jako o matčině starosti?',
+  mq:['Kolik nosil malý Thomas Whittaker týdně domů?','půlkorunu, tedy dva a půl šilinku','2 pence','1 libru, tedy 20 šilinků'],
+  dv:[['Hnací síla nenechává obsluze skoro nic na práci, rozhodně žádnou svalovou námahu','the driving force leaves the attendant nearly nothing at all to do, certainly no muscular fatigue to sustain','Andrew Ure, zastánce továren, o mechanickém stavu, 1835'],['Nemyslíme si, že je správné, abychom neznali nic než práci a trápení […] kvůli tomu, aby jiní bohatli','We do not think it right that we should know nothing but work and suffering … to make others rich','Provolání továrních dětí v Manchesteru, 1833. Kdo ho sepsal, se neví.']],dq:'Komu dáte po své směně za pravdu? A proč to každý vidí jinak?',
+  h:'V roce 1833 zákon zakázal práci v textilkách dětem do 9 let a starším dětem ji omezil na 9 hodin denně. Desetihodinový den pro ženy a mladistvé prošel až v roce 1847. Proč děti pracovaly: podle vzpomínek dělníků vydělalo i malé dítě 10 až 20 % mzdy dospělého muže a asi třetinu rodin neměl kdo živit, protože otec zemřel nebo zmizel.',hz:HU},
+ {rok:'1842',t:'Stroj se zastavil',d:'Továrny nemají odbyt. Pracuje se jen občas a mzdy klesají. Nájem se ale platí dál a v obchodě už nechtějí dávat na dluh.',
+  cz:'až po letech mi došla ta strašná pravda, že nebylo co krájet',en:'it was not until years later that I realised the terrible truth that there had been nothing to cut',
+  zd:'Edmund Stonelake (nar. 1873), vzpomínky. Jako malý plakal o chleba a matka mu řekla, že na krájení nemá čas.',q:'Proč mu matka neřekla pravdu?',
+  mq:['Proč matka Edmundovi chleba neukrojila?','žádný neměla','spěchala do práce','byl za trest'],
+  dv:[['Hladem sice umírají jen jednotlivci, ale jakou má dělník jistotu, že zítra nebude na řadě on?','True, it is only individuals who starve, but what security has the working-man that it may not be his turn tomorrow?','Friedrich Engels, Postavení dělnické třídy v Anglii, 1845 (anglický překlad)']],dq:'Čeho se podle Engelse dělník bojí? Je to totéž, co cítíte vy ve hře?',
+  h:'V květnu 1842 odmítl parlament petici chartistů s více než třemi miliony podpisů. V srpnu se po severu Anglie rozšířila stávka. V Prestonu vojáci 13. srpna 1842 zastřelili čtyři lidi. Volební právo pro všechny muže přišlo až v roce 1918.',hz:'přehledy k stávce 1842 a Lidové chartě'},
+ {rok:'1848',t:'Nemoc v ulici',d:'Město rostlo rychleji než jeho stoky. Studna je vedle žumpy a do Millbridge přichází cholera. V továrnách se zase jede naplno.',
+  cz:'statečně bojovala a vytrvalou prací při stříhání barchetu ho chránila před nouzí, dokud mu nebylo devět let',en:'nobly struggled, by persevering industry in fustian cutting to keep him from want until he attained his ninth year',
+  zd:'O tetě Benjamina Stotta (nar. 1813), 1843. Oba rodiče mu zemřeli, než mu bylo šest.',
+  cz2:'hlad, osamělost a podrážděnost nechtěného dítěte v různých domech chudých příbuzných mé matky',en2:'hunger, loneliness, and the exasperation of a not-wanted child in the various houses of my mother’s poor relatives',zd2:'J. H. Howard, vzpomínky, 1938. Také sirotek.',q:'Dva sirotci, dvě zkušenosti s příbuznými. Čím se mohly rodiny lišit?',
+  mq:['Kdo se ujal Benjamina Stotta?','teta','chudobinec','majitel továrny'],
+  dv:[],dq:'',
+  h:'Cholera v letech 1848–1849 zabila v Anglii a Walesu přes 50 tisíc lidí. Rodinné vazby ale město úplně nepřetrhalo: v roce 1851 žili příbuzní ve 23 % domácností v Prestonu, na lancashirském venkově ve 27 % a v Anglii před průmyslovou revolucí zhruba v 10 %. Hůř na tom byli ti, kdo se odstěhovali daleko od svých a pak přišli o práci.',hz:'rodinné vazby '+HU+', s. 76 a 184'},
+ {rok:'1853',t:'Zavřená brána',d:'Tkalci chtějí zpátky desetinu mzdy, o kterou před lety přišli. Majitelé se domluvili a zamkli všechny továrny najednou. Kdo chce jíst, má se vrátit za starou mzdu.',
+  cz:'„Jedni druhých břemena neste“ poslali jednu libru patnáct šilinků. […] „Zase chlapi od Christophera Hardmana, prý můžou z deseti šilinků vždycky jeden postrádat“ poslali dva šilinky a šest pencí.',en:'“Bear ye one another’s burthens,” sent one pound fifteen. […] “Christopher Hardman’s men again, they say they can always spare one shilling out of ten,” sent two and sixpence.',
+  zd:'Ze seznamu dárců pro Preston, jak ho opsal Charles Dickens, 1854',q:'Proč lidé z jiných měst posílali peníze někomu, koho neznali?',mq:null,dv:[],dq:'',
+  h:'Takhle to bylo v Prestonu. Továrny se zavřely v říjnu 1853 a lidé vydrželi díky sbírkám z jiných měst. 1. května 1854 stávka skončila porážkou a vrátili se bez přidané desetiny. O sporu ale psaly noviny po celé zemi.',hz:'přehledy k prestonské výluce 1853–1854'}];
+// Kdo si v kterém kole říká o podporu
+const VT={
+ des:{j:'Hnutí za deset hodin',t:'Zkrátit směnu zákonem.',p:'Stojí 1 šilink. Přidají-li se aspoň 3 rodiny, za dvě kola bude směna kratší a práce matek a dětí přestane ubírat zdraví.',cz:'Řekněte králi Vilémovi, že ho budeme mít rádi, když nám dá zákon o deseti hodinách',en:'Tell King William we’ll love him if he’ll give us a Ten Hour Bill',zd:'provolání dětí v Bradfordu, 1833'},
+ spo:{j:'Podpůrný spolek',t:'Skládat se pro případ nemoci.',p:'Stojí 1 šilink. Vstoupí-li aspoň 2 rodiny, v nemoci dostanete 4 šilinky a ztratíte o 1 zdraví míň. Při ztrátě práce nepomůže.',zd:'V Lancashiru bylo v roce 1815 ve spolcích nejvíc lidí z celé Anglie.'},
+ nic:{j:'Nikdo',t:'Každý šilink si necháme.',p:'Nestojí nic a nic nezmění.'},
+ cha:{j:'Chartisté',t:'Hlasovací právo pro dělníky.',p:'Stojí 1 šilink. Peníze to nepřinese, ale mezi všemi, kdo se přidají, vzniknou nitě.',cz:'Hlas pro každého muže od jednadvaceti let, který je při smyslech a není ve výkonu trestu',en:'A vote for every man twenty-one years of age, of sound mind, and not undergoing punishment for crime',zd:'Lidová charta, 1838'},
+ sta:{j:'Stávka hned',t:'Zastavit stroje, dokud mzdy nestoupnou.',p:'Přijdete o 5 šilinků. Stávkují-li aspoň 4 rodiny, příště mají všichni o 3 šilinky víc. Když ne, přijdou stávkující o 1 zdraví.',zd:'V srpnu 1842 vytahovali stávkující zátky z kotlů, aby se stroje zastavily.'},
+ dru:{j:'Socialisté a družstvo',t:'Vlastní obchod bez obchodníka.',p:'Podíl stojí 2 šilinky. Vstoupí-li aspoň 2 rodiny, bude je jídlo od příštího kola stát o 3 šilinky míň.',cz:'Zahájit výrobu zboží, na kterém se družstvo dohodne, a zaměstnat tak členy, kteří jsou bez práce',en:'To commence the manufacture of such articles as the Society may determine upon, for the employment of such members as may be without employment',zd:'stanovy družstva v Rochdale, 1844'},
+ kom:{j:'Komunisté',t:'Zrušit soukromé vlastnictví továren.',p:'Nestojí nic a hned nic nedá. Mezi všemi, kdo přijdou na schůzi, vzniknou nitě.',cz:'Dělník se stává pouhým přívěskem stroje',en:'He becomes an appendage of the machine',zd:'Marx a Engels, Komunistický manifest, 1848 (anglický překlad)'},
+ sam:{j:'Svépomoc',t:'Víc pracovat a nespoléhat na druhé.',p:'Přesčasy přinesou 2 šilinky navíc.',cz:'Kdo si pomáhá, tomu i nebe pomáhá',en:'Heaven helps those who help themselves',zd:'Samuel Smiles, Self-Help, 1859'},
+ drz:{j:'Vydržet spolu',t:'Žít z příspěvků odborů.',p:'Podpora 10 šilinků (Dunnovi 7) a k ní 1 za každou další rodinu, která vydrží. Zůstane-li aspoň 5 rodin, majitelé ustoupí.',cz:'Deset procent a nevzdáme se',en:'Ten per cent and no surrender',zd:'heslo prestonských tkalců'},
+ vra:{j:'Vrátit se k práci',t:'Za starou mzdu, ale hned.',p:'Mzda o 4 šilinky nižší než nejvyšší. Přetrhnou se vám nitě ke všem, kdo vytrvali.'},
+ odc:{j:'Odejít z města',t:'Hledat štěstí jinde.',p:'Výdělek 13 šilinků (Dunnovi 8) a o 1 zdraví víc. Přetrhnou se všechny vaše nitě.'}};
+// Hlasování vnuků
+const PR={
+ sam:{j:'Každý sám',c:'#d9d2cc',t:'Pomůže píle a šetření. Stát ať se neplete.',cz:'Kdo si pomáhá, tomu i nebe pomáhá',en:'Heaven helps those who help themselves',zd:'Samuel Smiles, 1859'},
+ odb:{j:'Odbory a zákony',c:'#ffc62b',t:'Spojit se, vyjednávat o mzdě a měnit zákony krok za krokem.',cz:'Budeme stát za svým; hleďte, abyste se měli rádi',en:'We’ll stand to our text, see that ye love one another',zd:'vzkaz dárců stávkujícím v Prestonu, 1854'},
+ soc:{j:'Socialisté',c:'#ff8a5c',t:'Továrny a doly mají patřit společnosti. Dojít k tomu chtějí hlavně volbami.',cz:'Až vám budu vyprávět svůj příběh […], snad začnete chápat',en:'Perhaps as I tell you my story, […] you will begin to understand',zd:'Will Thorne, dělník a socialista, 1925'},
+ kom:{j:'Komunisté',c:'#e2231a',t:'Soukromé vlastnictví továren zrušit revolucí.',cz:'Proletáři nemají co ztratit než své okovy. Získat mohou celý svět',en:'The proletarians have nothing to lose but their chains. They have a world to win',zd:'Marx a Engels, 1848 (anglický překlad)'}};
+const DU={hla:'hlad',det:'práce dětí',str:'strach, že přijdeme o práci',moc:'majitelé rozhodli za nás',nit:'zkušenost, že nám někdo pomohl',sil:'zkušenost, že jsme to zvládli sami'};
+const POT=[['1889','Plynárenský dělník Will Thorne, který od dětství tvrdě pracoval, zakládá odbory. Vyjednají osmihodinovou směnu.'],['1906','Thorne je zvolen do parlamentu jako socialista za labouristy.'],['1908–1911','Stát zavádí starobní penze a pojištění pro případ nemoci.'],['1917','Komunisté se chopí moci v Rusku a vytvoří diktaturu jedné strany. V Británii zůstanou malou stranou.'],['1918','V Británii smějí volit všichni muži a část žen.'],['1948','Komunisté přebírají moc v Československu. Následují politické procesy a čtyřicet let bez svobodných voleb.']];
+
+// Adresa společné nástěnky (Firebase). Je to stejná databáze jako u hry Čí budou Andy.
+const DB='ci-budou-andy-default-rtdb.europe-west1.firebasedatabase.app';
+const $=i=>document.getElementById(i),ic=k=>`<svg class="i" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+const rnd=n=>Math.floor(Math.random()*n),shuf=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+const host=s=>{const h=String(s||'').trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');return /^[a-z0-9.-]+\.(firebasedatabase\.app|firebaseio\.com)$/i.test(h)||/^(localhost|127\.0\.0\.1):\d+$/.test(h)?h:''};
+const PREV=/claude/.test(location.hostname),TICHO=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+// Společná nástěnka v paměti (vyzkoušení na jednom počítači)
+function mem(){let D={};const L=[];const get=p=>p.split('/').reduce((o,k)=>o==null?o:o[k],D);
+  return{put(p,v){const a=p.split('/'),l=a.pop();let o=D;a.forEach(k=>o=o[k]&&typeof o[k]==='object'?o[k]:(o[k]={}));o[l]=JSON.parse(JSON.stringify(v));setTimeout(()=>L.forEach(x=>{if(x.on&&(p.startsWith(x.p)||x.p.startsWith(p)))x.cb(get(x.p))}),0);return Promise.resolve(true)},
+    on(p,cb){const x={p,cb,on:1};L.push(x);setTimeout(()=>x.on&&x.cb(get(p)),0);return()=>{x.on=0}}}}
+// Společná nástěnka ve Firebase (mobily přes internet)
+function fire(h,kod,stav){const base=`${/^(localhost|127)/.test(h)?'http':'https'}://${h}/hry/${kod}/`,Q={};
+  const send=async p=>{const q=Q[p];if(q.run)return;q.run=1;let n=0;while(q.has){const v=q.v;q.has=0;try{const r=await fetch(base+p+'.json',{method:'PUT',body:JSON.stringify(v)});if(!r.ok)throw r.status;stav(1);q.ok.splice(0).forEach(f=>f(true))}catch(e){stav(0,e);if(!q.has){q.v=v;q.has=1}if(++n>40)break;await new Promise(r=>setTimeout(r,Math.min(4000,500*n)))}}q.run=0};
+  return{put(p,v){const q=Q[p]||(Q[p]={ok:[]});q.v=v;q.has=1;return new Promise(f=>{q.ok.push(f);send(p)})},
+    on(p,cb){let val=null,es,off=0,t;
+      const ap=(path,d,patch)=>{const a=path.split('/').filter(Boolean);if(!a.length)val=patch?{...val,...d}:d;else{if(!val||typeof val!=='object')val={};let o=val;const l=a.pop();a.forEach(k=>o=o[k]&&typeof o[k]==='object'?o[k]:(o[k]={}));if(patch)o[l]={...o[l],...d};else if(d===null)delete o[l];else o[l]=d}cb(val)};
+      const open=()=>{if(off)return;clearTimeout(t);es&&es.close();es=new EventSource(base+p+'.json');const f=q=>e=>{const m=JSON.parse(e.data);if(m)ap(m.path,m.data,q);stav(1)};es.addEventListener('put',f(0));es.addEventListener('patch',f(1));es.onerror=()=>{stav(0);if(es.readyState===2)t=setTimeout(open,2500)}};
+      const vis=()=>{if(!document.hidden)open()};open();document.addEventListener('visibilitychange',vis);
+      return()=>{off=1;clearTimeout(t);es.close();document.removeEventListener('visibilitychange',vis)}}}}
+
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const sil=n=>{const a=Math.abs(n);return(n<0?'−':'')+a+(a===1?' šilink':a>1&&a<5?' šilinky':' šilinků')};
+const zn=n=>(n>0?'+':n<0?'−':'')+Math.abs(n),sg=(n,i)=>`<span class="nw ${n>0?'up':n<0?'dn':''}"><b>${zn(n)}</b> ${ic(i)}</span>`;
+const fam=k=>`<b class="fam" style="background:${P[k].c}">${P[k].j}</b>`;
+const kol=n=>n===1?'nit':n>1&&n<5?'nitě':'nití';
+
+// ---------- SMĚNA U STROJE (mobil) ----------
+// Obtížnost: d = délka směny, i = rozestup mezi přetrženími, w = kolik času je na navázání (obojí od začátku ke konci směny, v ms),
+// dv = pravděpodobnost, že po první třetině směny prasknou dvě nitě naráz. Menší čísla u i a w znamenají těžší směnu.
+const SM=[{d:30000,i:[900,430],w:[1450,900],dv:.18},{d:30000,i:[720,200],w:[1200,600],dv:.25,stop:15000},{d:32000,i:[800,430],w:[1350,860],dv:.18}];
+const delka=(r,des)=>r===3?0:r===2&&des?20000:SM[r].d;
+const MISTR=['Rychleji!','Nekoukat z okna!','Žádné povídání!','Nitě se samy nenavážou!','Kdo usne, platí!','Stroj na nikoho nečeká!'];
+function smena(el,o){
+  const c=SM[o.r],D=delka(o.r,o.des);let raf=0,t0=0,nx=700,on=1,p=0,ok=0,hl=0,stop=0;const col=[0,1,2,3,4,5].map(()=>({s:0,t:0,w:0}));
+  el.innerHTML=`<div class="sh"><div class="inf"><div class="r"><span id="sh-h">5:30</span><span id="sh-s">Navázáno 0 · uteklo 0</span></div><div class="day"><i id="sh-d"></i></div></div><div class="st6">${col.map((_,i)=>`<button data-i="${i}" aria-label="Nit ${i+1}"><b></b><u></u><em></em></button>`).join('')}</div><div class="hl" id="sh-m">Červená nit praskla: klepněte na ni.</div>${o.unava?'<div class="tma"></div>':''}<div class="cd" id="sh-c"><p>Klepejte jen na přetržené nitě. Kdo sáhne na zdravou, přetrhne ji.</p>${o.unava?'<p>Doma je hlad a nemoc. Budou se vám zavírat oči.</p>':''}<strong>3</strong></div></div>`;
+  const q=s=>el.querySelector(s),bt=[...el.querySelectorAll('.st6 button')],cd=q('#sh-c');
+  const set=(i,s)=>{col[i].s=s;bt[i].className=['','x','ok','no'][s]};
+  const praskni=(i,t)=>{const f=Math.min(1,t/D);col[i].w=c.w[0]+(c.w[1]-c.w[0])*f;col[i].t=t;set(i,1);const e=bt[i].querySelector('em');e.style.animationDuration=col[i].w+'ms'};
+  const skore=()=>{q('#sh-s').textContent=`Navázáno ${ok} · uteklo ${p}`};
+  const hit=i=>{if(!on||!t0||stop)return;const t=performance.now()-t0,x=col[i];if(x.s===1){ok++;set(i,2);x.t=t;skore()}else if(x.s===0&&t>300){praskni(i,t);q('#sh-m').textContent='Zdravou nit jste přetrhli!';hl=t}};
+  const kl=e=>{const i='123456'.indexOf(e.key);if(i>=0&&e.key)hit(i)};
+  bt.forEach((b,i)=>b.onpointerdown=e=>{e.preventDefault();hit(i)});document.addEventListener('keydown',kl);
+  const uklid=()=>{on=0;cancelAnimationFrame(raf);document.removeEventListener('keydown',kl)};
+  const otazka=()=>{uklid();const m=EV[o.r].mq,a=shuf([1,2,3]);cd.hidden=false;cd.innerHTML=`<p>Navázali jste <b>${ok}</b>, uteklo <b>${p}</b>.</p><h2>Mistr se ptá</h2><p>${m[0]}</p><p>Správná odpověď smaže jednu pokutu.</p>${a.map(i=>`<button class="gh" data-a="${i}">${m[i]}</button>`).join('')}`;
+    cd.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;cd.onclick=null;const g=b.dataset.a==='1'?1:0;cd.innerHTML=`<h2>${g?'Správně':'Špatně'}</h2><p>${g?p?'Jedna pokuta je pryč.':'Žádnou pokutu jste neměli.':'Správně bylo: '+m[1]+'.'}</p>`;setTimeout(()=>o.konec({p,t:ok,o:g}),1500)}};
+  const krok=n=>{if(!on)return;const t=n-t0,f=Math.min(1,t/D),mi=330+Math.round(840*f/5)*5;
+    q('#sh-h').textContent=`${Math.floor(mi/60)}:${String(mi%60).padStart(2,'0')}`;q('#sh-d').style.width=f*100+'%';
+    if(c.stop&&t>c.stop){if(!stop){stop=t;col.forEach((_,i)=>set(i,0));q('.st6').classList.add('stop');q('#sh-m').textContent='Stroj stojí. Nejsou objednávky, zbytek dne vám nikdo nezaplatí.'}if(t>stop+3600)return otazka()}
+    else{col.forEach((x,i)=>{if(x.s===1&&t-x.t>x.w){p++;x.t=t;set(i,3);skore();navigator.vibrate?.(40)}else if(x.s===2&&t-x.t>260)set(i,0);else if(x.s===3&&t-x.t>650)set(i,0)});
+      if(t>nx&&t<D-900){const z=col.map((x,i)=>x.s===0?i:-1).filter(i=>i>=0);for(let q=f>.3&&Math.random()<c.dv?2:1;q>0&&z.length;q--)praskni(z.splice(rnd(z.length),1)[0],t);nx=t+(c.i[0]+(c.i[1]-c.i[0])*f)*(.75+Math.random()*.5)}
+      if(t-hl>4500){hl=t;q('#sh-m').textContent=MISTR[rnd(MISTR.length)]}
+      if(t>=D)return otazka()}
+    raf=requestAnimationFrame(krok)};
+  let n=3;const od=setInterval(()=>{if(!on)return clearInterval(od);n--;if(n>0)cd.querySelector('strong').textContent=n;else{clearInterval(od);cd.hidden=true;t0=performance.now();raf=requestAnimationFrame(krok)}},1000);
+  return{konec(){clearInterval(od);uklid()}}}
+
+// ---------- MOBIL ŽÁKA ----------
+function phone(el,bus,opt){
+  const sid=opt.sid;let k=opt.k||'',V=null,off,f={},sent='',sh=null,shr='',plno='';
+  const cist=()=>({w:[0,0,0],c:'',d:''});
+  const listen=()=>{off&&off();off=bus.on('view/'+(k||'_'),v=>{const o=V;V=v;if(k&&v&&v.pn>=v.max&&!(v.cl&&v.cl[sid]!==undefined))return zpet();if(!o||!v||o.ph!==v.ph||o.r!==v.r||o.g!==v.g){sent='';if(!o||!v||o.r!==v.r||o.g!==v.g){f={roz:cist()};shr=''}if(sh){sh.konec();sh=null}el.scrollTop=0}if(!sh)draw()})};
+  const post=()=>{sent='…';bus.put(`in/${k}/${sid}`,{r:V?V.r:0,...f}).then(()=>{if(sent==='…'){sent='ok';if(!sh)draw()}})};
+  // Rodina se zaplnila dřív, než se tenhle mobil stihl přihlásit: vrátí se na výběr
+  const zpet=()=>{if(sh){sh.konec();sh=null}bus.put(`in/${k}/${sid}`,null);plno=k;k='';V=null;f={};sent='';opt.onpick&&opt.onpick('');listen();draw()};
+  const join=n=>{plno='';k=n;f={roz:cist()};V=null;opt.onpick&&opt.onpick(k);bus.put(`in/${k}/${sid}`,{r:-1});listen();draw()};
+  const ja=()=>{const i=V.cl&&V.cl[sid],c=P[k].cl;return i===undefined?null:c[i%c.length]};
+  const top=()=>{const a=ja();return`<div class="top" style="background:${P[k].c}"><h2>${P[k].j}</h2>${a?`<p>Jste <b>${a[0]}</b>, ${a[1]}.</p>`:''}<div class="st"><span>${ic('z')} ${V.F.z} z 10</span><span>${ic('m')} ${V.F.m}</span><span>${ic('n')} ${V.nit}</span></div></div>`};
+  const uc=(L,m,sum)=>`<div class="pre">${m===null?'':`<div><span>Úspory</span><b>${m}</b></div>`}${L.map(x=>`<div><span>${x[0]}</span><b class="${x[1]<0?'dn':'up'}">${zn(x[1])}</b></div>`).join('')}${sum}</div>`;
+  const odesl=t=>sent==='…'?'<p class="msg">Odesílám…</p>':sent==='ok'?`<p class="msg up">${t}</p>`:'';
+  const stav=()=>`<p>${ic('z')} zdraví &nbsp; ${ic('m')} úspory v šilincích &nbsp; ${ic('n')} nitě k rodinám, které vám v nouzi přinesou jídlo</p>`;
+  function body(){const r=V.r,ph=V.ph;
+    if(ph==='lob'||ph==='set')return`<p>${P[k].kdo}</p>${stav()}<p class="msg">Jste ve hře. Domluvte se s ostatními z rodiny a sledujte plátno.</p>`;
+    if(ph==='ev')return`<h2>${EV[r].t}</h2>${r?'':`<p>${P[k].kdo}</p><p>Doma ${V.F.n<5?'jsou':'je jich'} ${V.F.n}: ${P[k].cl.slice(0,V.F.n).map(x=>x[0]).join(', ')}.</p>${stav()}`}<p>Čtěte na plátně, co se stalo a co o tom říká pramen. ${r<3?'Mistr se na to po směně zeptá.':''}</p>`;
+    if(ph==='sm'&&r===3)return`<h2>Brána je zavřená</h2><p>Dnes tu není co navazovat. Mzda je 0 šilinků.</p>`;
+    if(ph==='sm'){const x=f.sm;return x?`<h2>Směna skončila</h2><p>Navázali jste <b>${x.t}</b>, uteklo <b>${x.p}</b>.</p><p>Vaše pokuta: <b>${sil(Math.max(0,Math.min(6,x.p)-x.o))}</b>. Mzdu rodiny strhne průměr pokut všech jejích členů.</p>${odesl('Odesláno. Čeká se na ostatní.')}`:''}
+    if(ph==='po'){const u=ucet({[k]:V.F},k,r,V.ST,V.w,{w:[],c:'',d:''},0);return`<h2>Výplata</h2>${uc(u.L,null,'')}<p><b>Vyjdete s tím?</b> Spočítejte si to.${V.F.m?` V úsporách máte ${sil(V.F.m)}.`:' Úspory už nemáte.'}</p>`}
+    if(ph==='rad'){const o=f.roz,c=cleni(k,r,V.ST,V.F.n),vol=VO[r].map(x=>x[0]),u=ucet({[k]:V.F},k,r,V.ST,V.w,{w:o.w,c:o.c||(r===3?'':'nic'),d:o.d},2),b=V.F.m+u.s,nt=b<0?Math.min(-b,2*Math.min(3,V.nit)):0,h=b+nt<0?hlad(-b-nt):0;
+      return`<h2>Rodinná rada</h2><p>Mluvte spolu i s ostatními rodinami. Každý hlasuje sám a platí většina.</p>
+      <h3>1. Kdo půjde také vydělávat?</h3><div class="big">${c.map((x,i)=>`<button data-w="${i}" aria-pressed="${!!o.w[i]}"><span class="r"><b>${x.j}</b><span class="nw">+${x.s} ${ic('m')} ${x.z?`−${x.z} ${ic('z')}`:''}</span></span></button>`).join('')}</div>
+      <h3>2. ${r===3?'Co uděláte s výlukou?':'Koho podpoříte?'}</h3><div class="big">${vol.map(q=>`<button data-c="${q}" aria-pressed="${o.c===q}"><b>${VT[q].j}</b><small>${VT[q].p}</small></button>`).join('')}</div>
+      <h3>3. Dáte někomu 2 šilinky?</h3><p>Vznikne mezi vámi nit. Až budete mít hlad, přinesou vám jídlo.</p><select id="ph-d" aria-label="Komu dáte 2 šilinky"><option value="">nikomu</option>${K.filter(x=>x!==k).map(x=>`<option value="${x}" ${o.d===x?'selected':''}>${P[x].j} (zdraví ${V.N[x][1]}, úspory ${V.N[x][0]})</option>`).join('')}</select>
+      <h3>Jak byste vyšli</h3>${uc(u.L,V.F.m,`<div class="t"><span>${b>=0?'Zbude':nt?`Chybí ${-b}, sousedé přinesou`:'Chybí'}</span><b class="${b<0?'dn':''}">${b>=0?b:nt||-b}</b></div>${h?`<div class="dn"><b>Budete mít hlad: zdraví −${h}</b></div>`:''}`)}
+      <button class="go" data-go="1" ${o.c?'':'disabled'}>${sent?'Změnit hlas':'Hlasovat'}</button>${odesl('Hlas odeslán. Můžete ho ještě změnit.')}
+      ${V.hl&&V.hl.n?`<div class="pre"><b>Zatím hlasovali ${V.hl.n} z ${V.pn}</b>${c.map((x,i)=>`<div><span>${x.j}</span><b>${V.hl.w[i]||0}×</b></div>`).join('')}${vol.map(q=>`<div><span>${VT[q].j}</span><b>${(V.hl.c||{})[q]||0}×</b></div>`).join('')}</div>`:''}`}
+    if((ph==='bit'||ph==='dej')&&V.me){const m=V.me;return`<h2>${m.ch?'Skončili jste v chudobinci':m.h?'Doma je hlad':'Tenhle týden jste vyšli'}</h2><p>Rozhodli jste: <b>${VT[m.c].j}</b>.</p>${uc(m.L,null,`<div class="t"><span>Zdraví ${m.nem?`(nemoc −${m.nem})`:''}</span><b class="${m.dz<0?'dn':'up'}">${zn(m.dz)}</b></div>`)}${m.ch?'<p>V chudobinci rodinu rozdělili. Přišli jste o úspory i o všechny nitě a začínáte znovu se 3 body zdraví.</p>':''}`}
+    if(ph==='vol'){const v=f.vol||(f.vol={p:'',d:''});return`<h2>Rok 1900: hlasují vnuci</h2><p>Odpovězte za svou postavu, ne za sebe. Kdo měl po tom všem její rodinu nejspíš přesvědčit?</p><div class="big">${Object.keys(PR).map(q=>`<button data-p="${q}" aria-pressed="${v.p===q}"><b>${PR[q].j}</b><small>${PR[q].t}</small></button>`).join('')}</div>
+      <h3>Co k tomu nejvíc dovedlo?</h3><div class="big">${Object.keys(DU).map(q=>`<button data-u="${q}" aria-pressed="${v.d===q}">${DU[q]}</button>`).join('')}</div><button class="go" data-vg="1" ${v.p&&v.d?'':'disabled'}>${sent?'Změnit hlas':'Hlasovat'}</button>${odesl('Hlas odeslán.')}`}
+    if(ph==='vys'||ph==='pot'||ph==='zav')return`<h2>Vaše cesta</h2><div class="pre">${(V.log||[]).map((x,i)=>`<div><span><b>${EV[i].rok}</b> ${VT[x.c].j}${x.w?`, vydělávat šli navíc: ${x.w}`:''}${x.ch?', chudobinec':x.h?', hlad':''}</span><b class="nw">${zn(x.dz)} ${ic('z')}</b></div>`).join('')}</div><p>Vyprávějte ji jiné rodině. V čem se vaše cesty rozešly?</p>`;
+    return'<p class="msg">Sledujte plátno.</p>'}
+  function draw(){if(k&&V&&V.ph==='sm'&&V.r<3&&!f.sm&&shr!==V.g+'/'+V.r){shr=V.g+'/'+V.r;sh=smena(el,{r:V.r,des:V.ST.des,unava:V.F.z<=4,konec:x=>{sh=null;f.sm=x;post();draw()}});return}
+    if(sh)return;
+    const h=k?!V?'<div class="bd"><p class="msg">Připojuji se ke hře…</p></div>':top()+`<div class="bd">${body()}</div>`
+      :`<div class="bd"><h2>Ke které rodině patříte?</h2>${V===undefined?'<p>Hra s tímhle kódem neběží. Zkontrolujte kód na plátně.</p>':!V?'<p>Hledám hru…</p>':`${plno?`<p class="dn"><b>${P[plno].j} už mají plno.</b> Vyberte si jinou rodinu.</p>`:''}<p>Rozdělte se zhruba stejně. Do rodiny se vejde nejvýš ${V.max} hráčů.</p><div class="pick">${K.filter(x=>V.hum[x]).map(x=>`<button data-k="${x}" style="background:${P[x].c}" ${V.n[x]>=V.max?'disabled':''}>${P[x].j}<small>${V.n[x]>=V.max?'plno':V.n[x]?`hráčů: ${V.n[x]} z ${V.max}`:'zatím nikdo'}</small></button>`).join('')}</div>`}</div>`;
+    const s=el.scrollTop;el.innerHTML=`<div class="ph">${h}</div>`;el.scrollTop=s}
+  el.onclick=e=>{const b=e.target.closest('button');if(!b||sh)return;const d=b.dataset;
+    if(d.k)return join(d.k);const o=f.roz;
+    if(d.w)o.w[+d.w]=o.w[+d.w]?0:1;else if(d.c)o.c=d.c;else if(d.p)f.vol.p=d.p;else if(d.u)f.vol.d=d.u;else if(d.go){f.go=1;post()}else if(d.vg){f.vg=1;post()}else return;
+    if(!d.go&&!d.vg)sent='';draw()};
+  el.onchange=e=>{if(e.target.id==='ph-d'){f.roz.d=e.target.value;sent='';draw()}};
+  if(k)bus.put(`in/${k}/${sid}`,{r:-1});listen();draw();
+  return()=>{off&&off();if(sh)sh.konec();sh=null;el.onclick=el.onchange=null;el.innerHTML=''}}
+
+// ---------- ZVUK TOVÁRNY ----------
+let AC=null,mst=null,mute=0,tk=0;
+function zvuk(){if(!AC)try{AC=new AudioContext();mst=AC.createGain();mst.gain.value=mute?0:.5;mst.connect(AC.destination)}catch(e){}AC&&AC.resume?.()}
+function uder(t,fr,del,hl,typ){const g=AC.createGain();g.connect(mst);g.gain.setValueAtTime(hl,t);g.gain.exponentialRampToValueAtTime(.001,t+del);
+  if(typ==='sum'){const n=AC.sampleRate*del|0,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1;const s=AC.createBufferSource(),q=AC.createBiquadFilter();q.type='bandpass';q.frequency.value=fr;q.Q.value=1.2;s.buffer=b;s.connect(q);q.connect(g);s.start(t)}
+  else{const o=AC.createOscillator();o.type=typ||'sine';o.frequency.value=fr;o.connect(g);o.start(t);o.stop(t+del)}}
+function zvonek(){if(!AC)return;[0,.32,.64,.96].forEach(x=>{uder(AC.currentTime+x,880,.7,.22);uder(AC.currentTime+x,2210,.4,.08)})}
+function stavTicho(){clearTimeout(tk);tk=0}
+function stavBezi(r,t0,D){stavTicho();let i=0;const f=()=>{if(!AC||S.ph!=='sm')return;const t=performance.now()-t0,st=SM[r].stop,x=Math.min(1,t/D);if(t>D)return;let per=lerp(300,170,x);if(st&&t>st-2500){per=300+(t-st+2500)*.35;if(t>st)return}
+    const n=AC.currentTime+.02;uder(n,i%2?1500:2300,.06,.5,'sum');if(i%2===0)uder(n,62,.13,.5);if(i%4===3)uder(n,3600,.03,.25,'sum');i++;tk=setTimeout(f,per)};f()}
+const lerp=(a,b,t)=>a+(b-a)*Math.max(0,Math.min(1,t));
+
+// ---------- MĚSTO (steampunkový obraz) ----------
+const sd=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967296};
+// obloha v kole: u obzoru, uprostřed, nahoře
+const NEBE=[['#ffcf7d','#c8743a','#3d2320'],['#c4b697','#857a68','#33302a'],['#5a8a7c','#21444a','#0a161d'],['#efc3a0','#94696a','#322a38']];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mix=(a,b,t)=>{const p=hx(a),q=hx(b);return'#'+p.map((v,i)=>Math.round(lerp(v,q[i],t)).toString(16).padStart(2,'0')).join('')};
+const MOS=['#ffe2a0','#c08a3a','#4d3112'],MED=['#ffc49a','#b9632f','#4a200e'],ZEL=['#8d8a86','#4a4542','#1b1715'];
+let smT=0,smD=0,lastH=0,uhel=0,rych=0,tpos=0,VR={},VK='';
+const DX=k=>7+K.indexOf(k)*38.4,PI2=Math.PI*2;
+const plat=(w,h,k,f)=>{const c=document.createElement('canvas');c.width=Math.ceil(w*k);c.height=Math.ceil(h*k);const g=c.getContext('2d');g.scale(k,k);f(g);return c};
+const lg=(g,x0,y0,x1,y1,...s)=>{const q=g.createLinearGradient(x0,y0,x1,y1);s.forEach((c,i)=>q.addColorStop(i/(s.length-1),c));return q};
+const kruh=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,PI2);g.fill()};
+const ob=(g,x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+const nyt=(g,x,y,r=.8)=>{kruh(g,x+.25,y+.35,r,'#1d1008');kruh(g,x,y,r*.85,'#d6a552');kruh(g,x-r*.25,y-r*.3,r*.35,'#fff1c9')};
+const oblouk=(g,x,y,w,h)=>{g.beginPath();g.moveTo(x,y+h);g.lineTo(x,y+w/2);g.arc(x+w/2,y+w/2,w/2,Math.PI,0);g.lineTo(x+w,y+h);g.closePath()};
+const mrak=(c,a=1)=>plat(64,64,1,g=>{const q=g.createRadialGradient(32,32,0,32,32,32),[r,z,b]=hx(c);[[0,.9],[.45,.5],[1,0]].forEach(([p,v])=>q.addColorStop(p,`rgba(${r},${z},${b},${v*a})`));g.fillStyle=q;g.fillRect(0,0,64,64)});
+const puf=(g,s,x,y,r,a)=>{g.globalAlpha=Math.max(0,a);g.drawImage(s,x-r,y-r,2*r,2*r);g.globalAlpha=1};
+// ozubené kolo o poloměru R s n zuby
+const kolo=(R,n,[s,m,t],k)=>plat(2*R+4,2*R+4,k,g=>{g.translate(R+2,R+2);const p=new Path2D(),r=R*.86,d=PI2/n,q=R>11?6:4;
+  for(let i=0;i<n;i++)[[r,-.33],[R,-.19],[R,.19],[r,.33]].forEach(([v,o],j)=>{const a=(i+o)*d;p[i||j?'lineTo':'moveTo'](Math.cos(a)*v,Math.sin(a)*v)});p.closePath();
+  for(let i=0;i<q;i++){const a=i/q*PI2+.17,b=(i+1)/q*PI2-.17,u=R*.3;p.moveTo(Math.cos(a)*u,Math.sin(a)*u);p.arc(0,0,R*.66,a,b);p.arc(0,0,u,b,a,true);p.closePath()}
+  g.fillStyle=lg(g,-R,-R,R,R,s,m,t);g.fill(p,'evenodd');g.strokeStyle=t;g.lineWidth=.5;g.stroke(p);g.strokeStyle=s;g.globalAlpha=.55;g.lineWidth=.5;g.beginPath();g.arc(0,0,R*.8,0,PI2);g.stroke();g.globalAlpha=1;
+  if(R>11)for(let i=0;i<q;i++)nyt(g,Math.cos(i/q*PI2)*R*.74,Math.sin(i/q*PI2)*R*.74,R*.04);kruh(g,0,0,R*.18,t);kruh(g,0,0,R*.13,m);kruh(g,-R*.02,-R*.02,R*.06,s)});
+const toc=(g,s,x,y,R,a)=>{g.save();g.translate(x,y);g.rotate(a);g.drawImage(s,-R-2,-R-2,2*R+4,2*R+4);g.restore()};
+const trubka=(g,b,w,[s,m,t]=MED)=>{g.lineJoin='round';[[w,t,0],[w*.74,m,-w*.05],[w*.2,s,-w*.2]].forEach(([q,c,o])=>{g.strokeStyle=c;g.lineWidth=q;g.beginPath();b.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x+o,y+o));g.stroke()});
+  b.forEach(([x,y])=>{kruh(g,x,y,w*.78,t);kruh(g,x,y,w*.62,m);nyt(g,x,y,w*.2)})};
+const budik=(g,x,y,r)=>{kruh(g,x+.5,y+.8,r*1.22,'#120b07');kruh(g,x,y,r*1.2,lg(g,x-r,y-r,x+r,y+r,...MOS));kruh(g,x,y,r,'#f6ead0');g.strokeStyle='#2a1a10';for(let i=0;i<9;i++){const a=2.4+i*.55;g.lineWidth=r*.07;g.beginPath();g.moveTo(x+Math.cos(a)*r*.72,y+Math.sin(a)*r*.72);g.lineTo(x+Math.cos(a)*r*.9,y+Math.sin(a)*r*.9);g.stroke()}};
+const rucka=(g,x,y,a,l,w,c='#1d100a')=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x-Math.cos(a)*l*.2,y-Math.sin(a)*l*.2);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);g.stroke();g.lineCap='butt'};
+const cihly=(g,x,y,w,h,c,s)=>{for(let j=0;j<h/3.2;j++)for(let i=0;i<w/6;i++)if(sd(i+s,j)>.62)ob(g,x+i*6+(j%2)*3,y+j*3.2,Math.min(5,x+w-(x+i*6+(j%2)*3)),2.4,c)};
+function rozmer(H){const hor=H-84,mh=Math.max(60,Math.min(150,H*.46)),my=hor+22-mh,th=Math.max(0,Math.min(44,my-42)),cr=th?14:11;return{H,Z:H-12,hor,my,th,cr,cy:my-th+(th?21:18),ky:Math.max(H>=200?46:10,my-34)}}
+// obloha, smog, vzdálené komíny
+function zadni(g,L,r){const[c0,c1,c2]=NEBE[r],{H,hor}=L;ob(g,0,0,240,H,lg(g,0,0,0,hor+20,c2,c1,c0));
+  const sl=r===2?[196,Math.max(18,hor*.2),9,'#f4efd2']:[18,hor*.62,12,r===1?'#e8dcc0':'#fff0c0'];puf(g,mrak(sl[3]),sl[0],sl[1],sl[2]*5,r===1?.35:.75);kruh(g,sl[0],sl[1],sl[2],sl[3]);
+  if(r===2)for(let i=0;i<40;i++)kruh(g,sd(i,1)*240,sd(i,2)*hor*.55,.25+sd(i,3)*.4,'#e9f2e4');
+  const m=mrak(mix(c1,c2,.55)),s=mrak(mix(c0,'#ffffff',.2));for(let i=0;i<16;i++)puf(g,i%2?m:s,sd(i,5)*260-10,hor*(.12+sd(i,6)*.8),24+sd(i,7)*34,.34);
+  for(let v=0;v<2;v++)for(let i=0;i<10;i++){const x=i*26+sd(i,8+v)*14-6,h=(v?16:34)+sd(i,10+v)*40,w=v?6:4,c=mix(c0,c2,v?.72:.48);ob(g,x,hor-h,w,h+30,c);ob(g,x-1,hor-h,w+2,2,c);ob(g,x-10,hor-(v?6:14)-sd(i,12+v)*12,26,46,c);g.fillStyle=c;g.beginPath();g.arc(x+9,hor-(v?5:12),8,Math.PI,0);g.fill()}}
+// kotel, komín, továrna, brána a ulice
+function stavba(g,L,r,sviti){const[c0,c1,c2]=NEBE[r],{H,Z,hor,my,th,cr,cy,ky}=L,st=r===2?.42:r===1?.24:.14,B=c=>mix(c,c2,st),dn=hor+22;
+  // komín
+  g.fillStyle=lg(g,24,0,46,0,B('#a4573a'),B('#7d3b27'),B('#35160f'));g.beginPath();g.moveTo(26.5,dn);g.lineTo(29,ky);g.lineTo(40,ky);g.lineTo(43.5,dn);g.fill();cihly(g,29,ky+6,10,dn-ky-8,'#00000022',3);
+  for(let y=ky;y<hor-24;y+=22){ob(g,27.6,y,14,3,lg(g,27,0,42,0,...MOS));nyt(g,30,y+1.5,.55);nyt(g,39,y+1.5,.55)}ob(g,26.4,ky-3,16.4,4,lg(g,26,0,43,0,...MED));
+  // střecha: nádrž, světlíky, odvětrání
+  for(let i=0;i<4;i++){const x=78+i*12;g.fillStyle=B('#39322f');g.beginPath();g.moveTo(x,my);g.lineTo(x,my-9);g.lineTo(x+12,my);g.fill();g.fillStyle=sviti?'#ffcf6b':B('#5f6a6c');g.beginPath();g.moveTo(x+1,my-.6);g.lineTo(x+1,my-7);g.lineTo(x+3.4,my-5.2);g.lineTo(x+3.4,my-.6);g.fill()}
+  trubka(g,[[186,my],[186,my-6],[196,my-6]],2.6);kruh(g,204,my-9,11.5,B('#2b140b'));kruh(g,204,my-9,11,lg(g,194,my-20,214,my+2,...MED));g.strokeStyle='#4a200e';g.lineWidth=.6;g.beginPath();g.ellipse(204,my-9,11,3.4,0,0,PI2);g.stroke();for(let i=0;i<9;i++)nyt(g,204+Math.cos(i/8*Math.PI)*10.2,my-9+Math.sin(i/8*Math.PI)*3.3,.5);
+  // hlavní budova
+  ob(g,74,my,158,dn-my,lg(g,74,0,232,0,B('#99503a'),B('#7a3c2b'),B('#4b2118')));cihly(g,76,my+8,154,dn-my-8,'#00000024',11);cihly(g,76,my+8,154,dn-my-8,'#ffffff10',37);
+  [74,227].forEach(x=>ob(g,x,my,5,dn-my,lg(g,x,0,x+5,0,B('#5a5552'),B('#1f1a18'))));
+  ob(g,71,my-3,164,6,lg(g,0,my-3,0,my+3,...MOS));for(let x=75;x<233;x+=8)nyt(g,x,my,.7);
+  const sl=[82,94,106,117,181,192,204,216];for(let y=my+9;y<hor-4;y+=20)sl.forEach((x,i)=>{oblouk(g,x-1,y-1,9.4,15);g.fillStyle='#1a0f0b';g.fill();oblouk(g,x,y,7.4,13);g.fillStyle=sviti?lg(g,0,y,0,y+13,'#fff0b0','#ffb547','#d9762a'):lg(g,0,y,0,y+13,mix(c1,'#101014',.55),'#15131a');g.fill();ob(g,x+3.3,y,.8,13,'#1a0f0b');ob(g,x,y+4.5,7.4,.7,'#1a0f0b');ob(g,x,y+8.6,7.4,.7,'#1a0f0b');ob(g,x-1.6,y+13.4,10.6,1.3,B('#b98f76'))});
+  // věž s hodinami
+  ob(g,129,my-th,48,dn-my+th,lg(g,129,0,177,0,B('#ad6045'),B('#88442f'),B('#52251a')));cihly(g,131,my-th+4,44,dn-my+th-4,'#00000026',53);
+  g.fillStyle=lg(g,126,0,180,0,B('#6a6562'),B('#38322f'),B('#1a1513'));g.beginPath();g.moveTo(125,my-th);g.lineTo(153,my-th-(th?15:9));g.lineTo(181,my-th);g.fill();ob(g,125,my-th-1,56,4,lg(g,0,my-th-1,0,my-th+3,...MOS));for(let x=128;x<181;x+=7)nyt(g,x,my-th+1,.65);
+  [130,173].forEach(x=>{ob(g,x,my-th+3,3,dn-my+th-3,lg(g,x,0,x+3,0,...MED));for(let y=my-th+9;y<dn;y+=11)nyt(g,x+1.5,y,.6)});
+  kruh(g,153.6,cy+.9,cr+3,'#150c08');kruh(g,153,cy,cr+2.6,lg(g,139,cy-cr,167,cy+cr,...MOS));kruh(g,153,cy,cr,sviti||r===2?'#fff0c2':'#e9dcc0');for(let i=0;i<12;i++){const a=i/12*PI2;g.strokeStyle='#24150c';g.lineWidth=i%3?.6:1.4;g.beginPath();g.moveTo(153+Math.cos(a)*cr*.76,cy+Math.sin(a)*cr*.76);g.lineTo(153+Math.cos(a)*cr*.93,cy+Math.sin(a)*cr*.93);g.stroke()}
+  // brána
+  oblouk(g,136,hor-13,34,36);g.fillStyle=lg(g,136,0,170,0,...MOS);g.fill();oblouk(g,138.500,hor-10.5,29,34);g.fillStyle=sviti?lg(g,0,hor-10,0,dn,'#ffd27a','#e07b2c','#5e2412'):'#120b09';g.fill();
+  if(r===3){g.save();oblouk(g,138.5,hor-10.5,29,34);g.clip();ob(g,138,hor-11,30,36,lg(g,138,0,168,0,'#6d6763','#3a3431','#1f1a18'));for(let x=140;x<168;x+=4.6)ob(g,x,hor-11,.9,36,'#120d0b');ob(g,152.4,hor-11,1.4,36,'#0b0706');[hor-1,hor+13].forEach(y=>{ob(g,138,y,30,2.6,'#8c6428');for(let x=140;x<168;x+=4.6)nyt(g,x+2.6,y+1.3,.55)});g.restore();
+    g.strokeStyle='#d9d3c8';g.lineWidth=.9;for(let i=0;i<9;i++){g.beginPath();g.ellipse(144+i*2.25,hor+7+Math.sin(i/8*Math.PI)*2.4,1.5,.9,i%2?.5:-.5,0,PI2);g.stroke()}ob(g,149.5,hor+9,7.4,6.4,lg(g,149,0,157,0,...MOS));g.strokeStyle='#e8d9b0';g.lineWidth=1.1;g.beginPath();g.arc(153.2,hor+9,2.4,Math.PI,0);g.stroke();kruh(g,153.2,hor+12,.9,'#1d1008')}
+  // kotel
+  const ky2=hor-10;trubka(g,[[56,ky2-1],[56,ky2-13],[69,ky2-13],[69,my+7],[80,my+7]],4);trubka(g,[[228,my+10],[238,my+10],[238,dn]],3.4);
+  ob(g,3,ky2,62,31,'#160c07');g.fillStyle=lg(g,0,ky2,0,ky2+31,'#ffcfa6','#d17b45','#8c4220','#3b1a0d');g.beginPath();g.roundRect(2,ky2-1,62,31,9);g.fill();[12,30,48].forEach(x=>{ob(g,x,ky2-1,3.4,31,lg(g,0,ky2,0,ky2+31,...MOS));for(let y=ky2+3;y<ky2+29;y+=5)nyt(g,x+1.7,y,.55)});
+  kruh(g,23,ky2+17,7.4,'#1a0f0a');kruh(g,23,ky2+17,5.8,sviti?'#ff8a2a':'#2a1a14');for(let i=-2;i<3;i++)ob(g,23+i*2.4-.4,ky2+11,.8,12,'#1a0f0a');budik(g,40.500,ky2+11,5);
+  // ulice
+  ob(g,0,dn,240,H,lg(g,0,dn,0,H,B('#7a6a60'),B('#453a36'),B('#221b19')));for(let i=0;i<150;i++){g.fillStyle=i%3?'#ffffff12':'#0000002a';g.beginPath();g.ellipse(sd(i,31)*240,dn+2+sd(i,32)*(H-dn),2.200,.8,0,0,PI2);g.fill()}}
+// šest domů, lampy a nýtovaný pás se jmény
+function domy(g,L,r){const c2=NEBE[r][2],st=r===2?.3:r===1?.16:.06,B=c=>mix(c,c2,st),{H,Z}=L;
+  K.forEach((k,i)=>{const n=S.N[k],x=DX(k),y=Z-30,{chu,hl}=dumStav(k),tma=hl||chu,b=chu?['#8b8682','#5f5a57','#3b3735']:n.z<4?['#8a5140','#663729','#3a1c14']:['#c1714f','#9a4f36','#572618'];
+    ob(g,x+1.500,y,32,30,'#0e0806');ob(g,x+2,y,30.500,30,lg(g,x,0,x+34,0,...b.map(B)));cihly(g,x+3,y+2,28,27,'#00000022',i*7+70);
+    trubka(g,[[x+26.500,y-6],[x+26.500,y-19]],3);ob(g,x+23.800,y-22,5.4,2.4,lg(g,x+23,0,x+30,0,...MOS));
+    g.fillStyle=lg(g,0,y-13,0,y+1,B('#6b7078'),B('#3a3c44'),B('#1d1c22'));g.beginPath();g.moveTo(x-.5,y+1);g.lineTo(x+4.500,y-13);g.lineTo(x+29.500,y-13);g.lineTo(x+34.500,y+1);g.fill();g.strokeStyle='#00000040';g.lineWidth=.5;for(let j=1;j<4;j++){g.beginPath();g.moveTo(x+4.500-j*1.25,y-13+j*3.5);g.lineTo(x+29.500+j*1.25,y-13+j*3.5);g.stroke()}
+    ob(g,x-.8,y-.2,35.6,1.8,lg(g,0,y,0,y+2,...MOS));ob(g,x+5,y-13.800,24,1.4,'#c08a3a');
+    oblouk(g,x+4.5,y+10,9.600,20);g.fillStyle='#120a07';g.fill();oblouk(g,x+5.500,y+11,7.600,19);g.fillStyle=P[k].c;g.fill();ob(g,x+9,y+12,.6,18,'#0000003d');nyt(g,x+11.500,y+21,.7);
+    [[17.5,4.5],[17.5,17]].forEach(([a,o])=>{ob(g,x+a-1,y+o-1,13,10.400,'#120a07');ob(g,x+a,y+o,11,8.4,tma?'#23212a':lg(g,0,y+o,0,y+o+8,'#fff0b4','#ffb84f'));ob(g,x+a+5.1,y+o,.8,8.4,'#120a07');ob(g,x+a,y+o+3.8,11,.7,'#120a07');ob(g,x+a-1.4,y+o+9.2,13.800,1.1,B('#c79b80'))});
+    if(chu){g.strokeStyle='#a37a4e';g.lineWidth=2;[[16,6,31,12],[16,12,31,6],[16,19,31,25],[16,25,31,19]].forEach(q=>{g.beginPath();g.moveTo(x+q[0],y+q[1]);g.lineTo(x+q[2],y+q[3]);g.stroke()})}});
+  [1,4].forEach(i=>{const x=DX(K[i])-2.2;ob(g,x-.7,Z-50,1.4,50,lg(g,x-1,0,x+1,0,...ZEL));ob(g,x-2.6,Z-57,5.2,7,'#1b1715');ob(g,x-1.9,Z-56.300,3.8,5.6,'#ffe59a');ob(g,x-3.2,Z-58.5,6.4,1.8,'#c08a3a')});
+  ob(g,0,Z,240,12,lg(g,0,Z,0,H,'#4b4440','#2a2421','#15110f'));ob(g,0,Z-.6,240,1.6,lg(g,0,Z-1,0,Z+1,...MOS));for(let i=0;i<=6;i++)nyt(g,4.800+i*38.4,Z+6.5,.9)}
+const dumStav=k=>{const v=S.res&&(S.ph==='bit'||S.ph==='dej')&&S.res.p[k];return{chu:!!(v&&v.ch),hl:!!(v&&v.h)}};
+const clovek=(g,x,y,i,w)=>{const s=[ '#231a1c','#2c2320','#1d2226','#33241b'][i%4],k=Math.sin(w)*1.5;g.strokeStyle='#0f0a09';g.lineWidth=1.1;[k,-k].forEach(o=>{g.beginPath();g.moveTo(x,y-4);g.lineTo(x+o,y);g.stroke()});g.fillStyle=s;g.beginPath();g.moveTo(x-1.300,y-9);g.lineTo(x+1.3,y-9);g.lineTo(x+2.2,y-3);g.lineTo(x-2.2,y-3);g.fill();kruh(g,x,y-10.400,1.5,'#d8a27c');if(i%5===0){ob(g,x-2,y-11.700,4,.7,'#0f0a09');ob(g,x-1.3,y-14.800,2.6,3.3,'#0f0a09')}else{g.fillStyle='#0f0a09';g.beginPath();g.ellipse(x+.3,y-11.500,2,.9,0,0,PI2);g.fill()}};
+function scena(t){const cv=$('cv'),b=$('sc').getBoundingClientRect();if(!b.width)return;const H=Math.max(130,Math.round(240*b.height/b.width)),k=b.width*Math.min(1.5,window.devicePixelRatio||1)/240,w=Math.round(240*k),h=Math.round(H*k),g=cv.getContext('2d');
+  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(lastH!==H){lastH=H;$('ov').setAttribute('viewBox',`0 0 240 ${H}`);obloha()}
+  const r=S.ph==='set'||S.ph==='lob'?0:S.r,L=rozmer(H),{Z,hor,my,th,cr,cy,ky}=L,b2=performance.now()-smT,ve=S.ph==='sm'&&smT>0,jede=r===0||r===2||(r===1&&ve&&b2<SM[1].stop);
+  // vrstvy, které se nehýbou, se kreslí jen při změně
+  const kl=[w,h,r,jede].join();if(VK!==kl){VK=kl;const f=q=>plat(240,H,k,q);if(!VR.puf)VR.puf={kour:mrak('#2b201d'),para:mrak('#fff6e6',.8),zar:mrak('#ffab3d'),svit:mrak('#ffe2a0')};
+    if(VR.kk!==k){VR.kk=k;const ti=['#8a6a45','#5b4028','#2b1c12'];VR.k={A:kolo(58,30,ti,k),B:kolo(34,18,ti,k),C:kolo(17,12,MOS,k),D:kolo(10,9,MED,k),E:kolo(7,8,MOS,k)}}
+    VR.z=f(q=>zadni(q,L,r));VR.s=f(q=>stavba(q,L,r,jede));VR.dk=''}
+  const dk=kl+K.map(x=>{const s=dumStav(x);return(s.chu?2:s.hl?1:0)+(S.N[x].z<4?'n':'')}).join();if(VR.dk!==dk){VR.dk=dk;VR.d=plat(240,H,k,q=>domy(q,L,r))}
+  const dt=Math.min(.2,Math.max(0,t-tpos));tpos=t;const cil=jede?ve?1.1+Math.min(1,Math.max(0,b2/smD))*1.8:.45:0;rych+=(cil-rych)*Math.min(1,dt*1.4);uhel+=rych*dt;
+  const pl=v=>g.drawImage(v,0,0,240,H),V=VR.k,F=VR.puf;g.setTransform(k,0,0,k,0,0);pl(VR.z);
+  g.globalAlpha=r===2?.8:.9;toc(g,V.A,62,my+16,58,uhel*.35);toc(g,V.B,218,my-6,34,-uhel*.6);g.globalAlpha=1;
+  if(rych>.05)for(let q=0;q<18;q++){const u=(t*.06+q/18)%1;puf(g,F.kour,35+u*120+Math.sin(u*8+q)*5,ky-6-u*Math.max(34,ky*.75),5+u*27,.72*(1-u)*Math.min(1,rych*2.5))}
+  pl(VR.s);
+  // hodiny na věži
+  const mi=ve?330+Math.round(840*Math.max(0,Math.min(1,Math.min(b2,r===1?SM[1].stop:1e9)/smD))/5)*5:330;rucka(g,153,cy,(mi/720)*PI2-PI2/4,cr*.52,1.7);rucka(g,153,cy,(mi%60/60)*PI2-PI2/4,cr*.8,1);kruh(g,153,cy,1.3,'#b8361f');
+  // převody na fasádě
+  if(hor-13-(cy+cr+3)>24){const y=cy+cr+17;toc(g,V.C,149,y,Math.min(17,14),uhel);toc(g,V.D,166,y+9,10,-uhel*1.7+.2)}
+  toc(g,V.C,214,hor+3,17,-uhel*.9);toc(g,V.D,190.500,hor+9,10,uhel*1.53+.1);toc(g,V.E,101,hor+12,7,uhel*2);
+  // kotel: žár, budík, pára
+  const bl=.75+.25*Math.sin(t*9)*Math.sin(t*5.3);if(rych>.05){g.globalCompositeOperation='lighter';puf(g,F.zar,23,hor+7,19,.75*bl);puf(g,F.svit,153,cy,cr*2.1,.28);puf(g,F.zar,153,hor+10,26,.4*bl);g.globalCompositeOperation='source-over'}
+  rucka(g,40.500,hor+1,2.4+Math.min(1,rych/1.6)*3.6+Math.sin(t*13)*.07*rych,3.9,.8,'#a01a10');kruh(g,40.500,hor+1,.8,'#1d1008');
+  if(rych>.05)[[7,hor-12,0],[98,my-6,.4],[122,my-6,.7],[204,my-21,.2]].forEach(([x,y,o])=>{for(let q=0;q<5;q++){const u=(t*.33+q/5+o)%1;puf(g,F.para,x+u*9,y-u*24,2+u*9,.62*(1-u)*Math.min(1,rych*2))}});
+  // lidé v ulici
+  const z3=r===3,lidi=z3?24:['ev','set','lob','po'].includes(S.ph)?11:0;for(let i=0;i<lidi;i++){const x=z3?70+sd(i,41)*166:(sd(i,41)*250+t*7*(.7+sd(i,43)*.5))%250-5;clovek(g,x,hor+25+sd(i,42)*4.5,i,z3?0:t*6+i)}
+  pl(VR.d);
+  K.forEach((q,i)=>{const s=dumStav(q);if(s.chu||s.hl)return;for(let v=0;v<4;v++){const u=(t*.16+v/4+i*.17)%1;puf(g,F.para,DX(q)+26.500+u*7,Z-53-u*15,1.5+u*5.5,.55*(1-u))}});
+  g.globalCompositeOperation='lighter';[1,4].forEach(i=>puf(g,F.zar,DX(K[i])-2.2,Z-53.500,r===2?20:13,(r===2?.75:.45)*(.92+.08*Math.sin(t*7+i))));g.globalCompositeOperation='source-over';
+  // zatmavené okraje a nýtovaný rám
+  if(VR.rk!==w+'x'+h){VR.rk=w+'x'+h;VR.r=plat(240,H,k,q=>{const v=q.createRadialGradient(120,H*.55,H*.35,120,H*.55,H*.85);v.addColorStop(0,'#0000');v.addColorStop(1,'#120a07b0');q.fillStyle=v;q.fillRect(0,0,240,H);[[0,0,240,3.4,0],[0,0,3.4,H,1],[236.6,0,3.4,H,1]].forEach(([x,y,a,c,s])=>ob(q,x,y,a,c,s?lg(q,x,0,x+3.4,0,...MOS):lg(q,0,y,0,y+3.4,...MOS)));for(let x=14;x<240;x+=15)nyt(q,x,1.7,.75);for(let y=14;y<H-12;y+=15){nyt(q,1.7,y,.75);nyt(q,238.300,y,.75)}})}
+  pl(VR.r)}
+// Nitě mezi domy, jména a tovární hodiny
+let znam={};
+const stitek=(x,y,w,h)=>`<defs><linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9b4"/><stop offset=".45" stop-color="#d9a650"/><stop offset="1" stop-color="#8a5a20"/></linearGradient></defs><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="url(#ms)" stroke="#1d1008" stroke-width="1.600"/><rect x="${x+2.5}" y="${y+2.5}" width="${w-5}" height="${h-5}" rx="2" fill="none" stroke="#5d3b14" stroke-width=".8"/>${[[x+6,y+6],[x+w-6,y+6],[x+6,y+h-6],[x+w-6,y+h-6]].map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="1.700" fill="#fff0c4" stroke="#4d3112" stroke-width=".8"/>`).join('')}`;
+function obloha(){const H=lastH||300,Z=H-12;const n=S.nit.map(x=>{const a=DX(x[0])+17,b=DX(x[1])+17,y=Z-42,v=Math.min(H-90,26+Math.abs(a-b)*.42),id=x.slice().sort().join(),nov=!znam[id];znam[id]=1;const d=`M${a} ${y}Q${(a+b)/2} ${y-v} ${b} ${y}`;return`<path class="nt" d="${d}" style="stroke:#1c1210;stroke-width:3.4"/><path class="nt ${nov?'nn':''}" d="${d}"/><circle cx="${a}" cy="${y}" r="2.6" fill="${P[x[1]].c}" stroke="#1c1210"/><circle cx="${b}" cy="${y}" r="2.6" fill="${P[x[0]].c}" stroke="#1c1210"/>`}).join('');
+  const ex=new Set(S.nit.map(x=>x.slice().sort().join()));Object.keys(znam).forEach(q=>{if(!ex.has(q))delete znam[q]});
+  $('ov').innerHTML=n+K.map(k=>`<text x="${DX(k)+17}" y="${H-3}">${P[k].s}</text>`).join('')+(S.ph==='sm'&&S.r<3?stitek(96,8,130,30)+'<text class="hod" id="hod" x="161" y="31.500">5:30</text>':S.ph==='set'&&H>=200?stitek(18,8,204,33)+'<text class="tit" x="120" y="32.500" textLength="176" lengthAdjust="spacingAndGlyphs">Přetržená nit</text>':'')}
+let posl=0;function smycka(n){requestAnimationFrame(smycka);if(n-posl<38||document.hidden||!S||fs>=0)return;posl=n;scena(TICHO()?3:n/1000);const h=$('hod');if(h&&smT){const x=lerp(0,1,(performance.now()-smT)/smD),m=330+Math.round(840*x/5)*5;h.textContent=S.r===1&&performance.now()-smT>SM[1].stop?'stojí':`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`}}
+
+// ---------- PŘEDEHRA (animovaný film se zvukem) ----------
+const FW=480,FH=270,FK=1280/480,fv={};
+const vr=(id,f,w=FW,h=FH,k=FK)=>fv[id]||(fv[id]=plat(w,h,k,f)),pf=(c,a=1)=>fv['p'+c+a]||(fv['p'+c+a]=mrak(c,a)),ko=(R,n,p,id)=>fv['k'+id]||(fv['k'+id]=kolo(R,n,p,FK));
+const ez=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)},cely=(g,c)=>g.drawImage(c,0,0,FW,FH);
+const cara=(g,b,w,c)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();b.forEach(([x,y],i)=>g[i?'lineTo':'moveTo'](x,y));g.stroke();g.lineCap='butt'};
+const tvar=(g,b,c)=>{g.fillStyle=c;g.beginPath();b.forEach((p,i)=>p.length===2?g[i?'lineTo':'moveTo'](...p):g.quadraticCurveTo(...p));g.closePath();g.fill()};
+const elipsa=(g,x,y,a,b,c,u=0)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,a,b,u,0,PI2);g.fill()};
+const napis=(g,s,x,y,v,c,al='center')=>{g.font=`400 ${v}px "Alfa Slab One",Rockwell,Georgia,serif`;g.textAlign=al;g.fillStyle=c;g.fillText(s,x,y)};
+// Postava: v = výška, t = muz/zena/dite/babi, c = barva rodiny, k = barva kabátu, w = fáze chůze, a = zdvih přední ruky
+function postava(g,x,y,v,o){const s=v/100,w=o.w,ch=w!==undefined,k=ch?Math.sin(w):0,z=o.t==='zena'||o.t==='babi',d=o.t==='dite',hl=d?1.28:1,kb=o.k||'#4c4440',st=mix(kb,'#000000',.38),pl='#e9b48f',vl=o.v||'#4a2f1f';
+  g.save();g.translate(x,y);g.globalAlpha=.32;elipsa(g,0,0,24*s,4.5*s,'#000');g.globalAlpha=1;g.scale(s*(o.f||1),s);
+  if(!z)[[-1,-k,'#241c19'],[1,k,'#352b26']].forEach(([q,p,c])=>{cara(g,[[q*4,-44],[q*4+p*7+1,-23],[q*4+p*15,-4]],9,c);elipsa(g,q*4+p*15+3,-2.5,7,3.2,'#120c0a')});
+  g.translate(0,ch?-Math.abs(Math.cos(w))*2.4:Math.sin((o.i||0)*1.9)*.5);
+  const ruka=(q,a,c,b=a+(a>.5?.5:.18))=>{const X=q*10,Y=-77,ex=X+Math.sin(a)*17,ey=Y+Math.cos(a)*17,hx2=ex+Math.sin(b)*16,hy=ey+Math.cos(b)*16;cara(g,[[X,Y],[ex,ey],[hx2,hy]],7.5,c);kruh(g,hx2,hy,3.9,pl);return[hx2,hy]};
+  ruka(-1,ch?k*.6:-.12,st);
+  if(o.n){elipsa(g,-17,-70,11,15,'#7d5f3e',.2);elipsa(g,-15,-72,8,11,'#a07d54',.2);cara(g,[[-13,-83],[4,-72]],2.2,'#4d3820')}
+  if(z){tvar(g,[[-10,-60],[10,-60],[19,-24,24,-1],[-23,-1],[-19,-24,-10,-60]],kb);tvar(g,[[3,-60],[10,-60],[19,-24,24,-1],[9,-1]],st);tvar(g,[[-7,-57],[7,-57],[13,-10],[-12,-10]],'#d8cdbb');tvar(g,[[-12,-80],[12,-80],[10,-56],[-10,-56]],kb);tvar(g,[[-14,-81],[0,-86,14,-81],[11,-64],[0,-52],[-11,-64]],o.c||'#8a4a3a');tvar(g,[[2,-84],[14,-81],[11,-64],[0,-52]],'#00000028')}
+  else{tvar(g,[[-13,-80],[0,-87,13,-80],[15,-40],[-14,-40]],kb);tvar(g,[[3,-84],[13,-80],[15,-40],[4,-40]],st);[-70,-60,-50].forEach(q=>kruh(g,1,q,1.1,'#d6a552'));elipsa(g,.5,-82,9,3.8,o.c||'#8a4a3a')}
+  const r=ruka(1,o.a!==undefined?o.a:ch?-k*.6:.1,mix(kb,'#ffffff',.08),o.b);if(o.drzi)o.drzi(g,r[0],r[1]);
+  g.translate(0,-83);g.scale(hl,hl);ob(g,-3,-3,6,5,'#cf9671');
+  if(o.t==='babi'){elipsa(g,-1,-10,11.5,12.5,o.c);elipsa(g,2,-9,8.4,9.4,pl);elipsa(g,1.5,-16.5,7,3.2,'#d9d4cd')}
+  else if(z){elipsa(g,-2.500,-10,11.5,12,'#efe6d6');elipsa(g,2,-9,8.6,9.6,pl);elipsa(g,1.500,-17,7.2,3.4,vl);cara(g,[[-5,0],[0,3]],2,'#efe6d6')}
+  else{elipsa(g,-1,-10,9.6,10.4,vl);elipsa(g,1.4,-9,8.7,9.6,pl);tvar(g,[[-11.500,-13],[-10,-24,1,-22.500],[11,-22,11,-14.500]],'#2b2422');tvar(g,[[5,-15.500],[17,-14],[16,-12],[4,-12.500]],'#171110');if(o.vous){elipsa(g,5,-3.6,6.4,4.6,vl)}}
+  kruh(g,4.8,-10,1.2,'#1d120d');kruh(g,8.6,-7.6,1.9,'#dda07a');if(!o.vous)cara(g,[[4,-3.4],[7,-3.6]],1,'#a5634a');g.restore()}
+// Továrna a domy z obrazu hry, kamera je střed výřezu a jeho šířka
+function mestoF(g,r,cx,cy,w,t){const H=285,L=rozmer(H),k=6,A=(n,f)=>vr('m'+r+n,f,240,H,k),ti=['#8a6a45','#5b4028','#2b1c12'],G=fv.mk||(fv.mk={A:kolo(58,30,ti,k),B:kolo(34,18,ti,k),C:kolo(17,12,MOS,k),D:kolo(10,9,MED,k),E:kolo(7,8,MOS,k)}),{hor,my,cy:hy,cr,ky,Z}=L,u=t*.9,pl=v=>g.drawImage(v,0,0,240,H);
+  g.save();g.translate(FW/2,FH/2);g.scale(FW/w,FW/w);g.translate(-cx,-cy);pl(A('z',q=>zadni(q,L,r)));toc(g,G.A,62,my+16,58,u*.35);toc(g,G.B,218,my-6,34,-u*.6);
+  for(let q=0;q<16;q++){const v=(t*.06+q/16)%1;puf(g,pf('#2b201d'),35+v*120+Math.sin(v*8+q)*5,ky-6-v*46,5+v*27,.7*(1-v))}pl(A('s',q=>stavba(q,L,r,true)));
+  rucka(g,153,hy,5.5/12*PI2-PI2/4,cr*.52,1.7);rucka(g,153,hy,PI2/4,cr*.8,1);kruh(g,153,hy,1.3,'#b8361f');const y=hy+cr+17;toc(g,G.C,149,y,14,u);toc(g,G.D,166,y+9,10,-u*1.7+.2);toc(g,G.C,214,hor+3,17,-u*.9);toc(g,G.D,190.5,hor+9,10,u*1.53+.1);toc(g,G.E,101,hor+12,7,u*2);
+  g.globalCompositeOperation='lighter';puf(g,pf('#ffab3d'),23,hor+7,19,.6+.15*Math.sin(t*9));puf(g,pf('#ffab3d'),153,hor+10,26,.32);g.globalCompositeOperation='source-over';
+  for(let i=0;i<11;i++)clovek(g,(sd(i,41)*250+t*7*(.7+sd(i,43)*.5))%250-5,hor+25+sd(i,42)*4.5,i,t*6+i);pl(A('d',q=>domy(q,L,r)));
+  g.globalCompositeOperation='lighter';[1,4].forEach(i=>puf(g,pf('#ffab3d'),DX(K[i])-2.2,Z-53.5,r===2?20:13,r===2?.7:.42));g.globalCompositeOperation='source-over';
+  g.restore();return{L,x:v=>FW/2+(v-cx)*FW/w,y:v=>FH/2+(v-cy)*FW/w,q:FW/w}}
+const okna=(g,n,y,c0,c1)=>{for(let i=0;i<n;i++){const x=(i+.5)*FW/n-22;oblouk(g,x-3,y-3,50,92);g.fillStyle='#1c100b';g.fill();oblouk(g,x,y,44,86);g.fillStyle=lg(g,0,y,0,y+86,c0,c1);g.fill();for(let j=1;j<4;j++)ob(g,x+j*11-1,y,1.8,86,'#1c100b');for(let j=1;j<4;j++)ob(g,x,y+j*22,44,1.8,'#1c100b')}};
+const RODF={hart:['Hartleyovi','Byli ručními tkalci. Stroje ale tkají levněji.'],barn:['Barnesovi','Přišli z vesnice a jejich příbuzní zůstali daleko.'],kell:['Kellyovi','Připluli z Irska a skoro nikoho tu neznají.'],coop:['Cooperovi','Otec je zkušený přadlák. Už ale kašle.'],dunn:['Dunnovi','Otec zemřel. Do továrny chodí matka.'],mars:['Marshovi','Žijí tu od narození a znají sousedy.']};
+const LIDE={hart:[['muz',150,120,{k:'#6a5138',v:'#8d8780',vous:1}],['zena',204,112,{k:'#54606b'}],['dite',246,82,{k:'#6d4a34',v:'#7a4a26'}]],
+ barn:[['muz',148,124,{k:'#5c6a3a',v:'#a8682f',n:1}],['zena',204,114,{k:'#8a5a4a',v:'#a8682f'}],['dite',250,84,{k:'#4f6670',v:'#a8682f'}]],
+ kell:[['muz',150,120,{k:'#3f5a4a',v:'#b5451d',vous:1,n:1}],['zena',204,113,{k:'#5b4a6b',v:'#b5451d'}],['dite',246,74,{k:'#7a5a3a',v:'#b5451d'}]],
+ coop:[['muz',160,122,{k:'#3a4658',v:'#33241a',vous:1,kasel:1}],['zena',214,113,{k:'#7a4438',v:'#33241a'}],['dite',256,80,{k:'#5a5148',v:'#33241a'}]],
+ dunn:[['zena',152,114,{k:'#2f2b30',v:'#5b3a24'}],['dite',196,98,{k:'#5a4a3a',v:'#5b3a24'}],['dite',232,84,{k:'#71503f',v:'#5b3a24'}],['dite',264,66,{k:'#4d5a60',v:'#5b3a24'}]],
+ mars:[['babi',150,104,{k:'#5f5560'}],['muz',198,122,{k:'#4a4038',v:'#5e4630'}],['dite',244,82,{k:'#3f6a66',v:'#5e4630'}]]};
+const SUBR=K.map((k,i)=>[.45+i*3.7,RODF[k][1]]);
+const FILM=[
+ {d:10.5,mu:'ves',sub:[[.7,'Anglie, rok 1833.'],[3.2,'Látky se dlouho předly a tkaly doma. Rodina si sama určila, kdy začne a kdy skončí.']],
+  draw(g,t){cely(g,vr('ves',q=>{ob(q,0,0,FW,FH,lg(q,0,0,0,170,'#6f9fb5','#f3cf9b','#ffe9bf'));puf(q,pf('#fff3cf'),330,120,120,.9);kruh(q,330,122,15,'#fff8dd');for(let i=0;i<9;i++)puf(q,pf('#ffffff'),sd(i,2)*500,20+sd(i,3)*60,26+sd(i,4)*30,.35);
+    tvar(q,[[0,160],[120,120,250,156],[370,124,480,150],[480,270],[0,270]],'#9db27c');tvar(q,[[0,178],[150,150,300,182],[400,160,480,176],[480,270],[0,270]],'#7f9c57');for(let i=0;i<7;i++){const x=250+i*34;elipsa(q,x,172+(i%3)*4,13,9,'#55753f');elipsa(q,x-3,169+(i%3)*4,9,6,'#6d8f4c')}}));
+   const u=ez((t-3)/6);for(let i=0;i<4;i++){const x=392+i*19,h=(20+sd(i,8)*20)*u;ob(g,x,154-h,5,h+4,'#7d7f7c');for(let q=0;q<6;q++){const v=(t*.13+q/6+i*.2)%1;puf(g,pf('#5f5a58'),x+3+v*26,152-h-v*30,3+v*13,.5*(1-v)*u)}}
+   cely(g,vr('chal',q=>{tvar(q,[[0,206],[240,190,480,212],[480,270],[0,270]],'#5f8040');tvar(q,[[150,232],[210,214,300,270],[190,270]],'#c7ad7d');for(let i=0;i<60;i++)ob(q,sd(i,21)*480,214+sd(i,22)*54,1.4,4,i%4?'#7ea353':'#f4d35e');
+    ob(q,34,122,206,104,lg(q,34,0,240,0,'#f4e8cf','#e0cda9','#b39a73'));[34,104,172,236].forEach(x=>ob(q,x,122,5,104,'#4f3723'));ob(q,34,168,206,4,'#4f3723');tvar(q,[[18,128],[58,66],[216,66],[256,128],[137,138,18,128]],lg(q,0,66,0,130,'#d9b266','#a87c3c'));for(let i=0;i<46;i++){const x=28+i*5;cara(q,[[x,130],[60+i*3.4,69]],.9,'#7c5828')}tvar(q,[[54,70],[58,62],[216,62],[220,70]],'#8f6a30');ob(q,186,40,18,34,lg(q,186,0,204,0,'#a5806a','#6d4c3a'));
+    oblouk(q,194,150,32,76);q.fillStyle='#5b3b22';q.fill();kruh(q,220,192,1.8,'#d6a552');ob(q,60,142,104,56,'#3d2a1a');ob(q,64,146,96,48,lg(q,0,146,0,194,'#ffe3a0','#e0994a'))}));
+   for(let q=0;q<6;q++){const v=(t*.12+q/6)%1;puf(g,pf('#fff6e6',.8),195+v*18,38-v*34,3+v*11,.5*(1-v))}
+   const b=Math.sin(t*2.6);[[70,150],[150,150]].forEach(([x,y])=>ob(g,x,y,5,44,'#5a3a20'));ob(g,68,149,90,4,'#5a3a20');ob(g,75,174,75,7,'#e9ddc6');for(let i=0;i<14;i++)ob(g,77+i*5.3,153,.7,22,'#fff7e4');ob(g,74,164+b*5,77,3.4,'#8a5a30');ob(g,86+(Math.sin(t*2.6+1)*.5+.5)*46,176,10,3,'#4a2c16');elipsa(g,114,150,8,8.600,'#7a5230');elipsa(g,114,152,6.6,7,'#e0a883');tvar(g,[[103,146],[114,136],[125,146]],'#3a2c26');[-1,1].forEach(q=>cara(g,[[114+q*9,160],[114+q*22,168+b*4]],6,'#6a5138'));
+   [[292,218,1],[330,226,-1]].forEach(([x,y,f],i)=>{cara(g,[[x-6,y],[x-6,y+9]],2.2,'#2b2220');cara(g,[[x+6,y],[x+6,y+9]],2.2,'#2b2220');elipsa(g,x,y-3,13,8.500,'#f6efe2');elipsa(g,x-3,y-6,8,4,'#ffffff');elipsa(g,x+f*13,y-3+Math.sin(t*1.3+i*2)*2,4.6,3.6,'#3a2f2b')})}},
+ {d:7.5,mu:'stroj',sub:[[1.2,'Pak přišly stroje. Předou a tkají rychleji a levněji než lidské ruce.']],
+  draw(g,t){const a=t*t*.42;cely(g,vr('stroj',q=>{ob(q,0,0,FW,FH,lg(q,0,0,FW,FH,'#5a2f1c','#2a1610','#0f0806'));puf(q,pf('#ff9a3d'),120,240,190,.55);cihly(q,0,0,FW,FH,'#00000030',5)}));g.save();g.translate(Math.sin(t*41)*t*.09,Math.cos(t*37)*t*.09);
+   const W=['#9a7448','#5f4227','#24160d'];toc(g,ko(96,40,W,'w1'),372,74,96,-a*.4);toc(g,ko(70,30,W,'w2'),44,46,70,a*.55);toc(g,ko(78,34,MOS,'w3'),152,152,78,a*.7);toc(g,ko(41,18,MED,'w4'),262,96,41,-a*1.33);toc(g,ko(52,23,MOS,'w5'),318,186,52,a*1.05);toc(g,ko(24,12,MED,'w6'),246,192,24,-a*2.2);toc(g,ko(30,14,MOS,'w7'),62,232,30,-a*1.8);
+   const s=Math.sin(a*1.05)*24;ob(g,430,0,34,96,lg(g,430,0,464,0,...MED));[8,40,72].forEach(y=>{ob(g,427,y,40,6,lg(g,427,0,467,0,...MOS));[432,447,462].forEach(x=>nyt(g,x,y+3,1.3))});ob(g,443,90,8,60+s,lg(g,443,0,451,0,'#f4f4f0','#8d8a86'));cara(g,[[447,148+s],[318+Math.cos(a*1.05)*28,186+Math.sin(a*1.05)*28]],8,'#3a3431');cara(g,[[447,148+s],[318+Math.cos(a*1.05)*28,186+Math.sin(a*1.05)*28]],4,'#a09a94');kruh(g,447,148+s,8,'#c08a3a');nyt(g,447,148+s,3);
+   budik(g,250,30,20);rucka(g,250,30,2.4+Math.min(1,t/6.5)*4.2+Math.sin(t*23)*.05*t,15,2.4,'#a01a10');kruh(g,250,30,2.6,'#1d1008');for(let i=0;i<10;i++){const v=(t*(.25+t*.03)+i/10)%1;puf(g,pf('#fff6e6',.8),470-v*90,100-v*70+sd(i,2)*30,8+v*34,.55*(1-v)*Math.min(1,t/2))}g.restore()}},
+ {d:10,mu:'cesta',sub:[[.7,'Práce doma přestává živit. Lidé se balí a jdou za stroji.'],[5.6,'Třeba sem, do Millbridge.','Město je smyšlené. Vzorem je Preston v severní Anglii.']],
+  draw(g,t){const u=ez(t/10);cely(g,vr('cesta',q=>{ob(q,0,0,FW,FH,lg(q,0,0,0,190,'#3d2320','#c8743a','#ffcf7d'));puf(q,pf('#fff0c0'),360,150,130,.8);for(let i=0;i<14;i++)puf(q,pf(i%2?'#6d4030':'#ffd9a0'),sd(i,5)*500,sd(i,6)*130,30+sd(i,7)*46,.32)}));
+   g.save();g.translate(350,182);const m=.55+u*.6;g.scale(m,m);for(let i=0;i<13;i++){const x=(i-6)*22+sd(i,2)*8,h=40+sd(i,3)*70;tvar(g,[[x-3.5,0],[x-2,-h],[x+3,-h],[x+4.5,0]],i%2?'#6a3a28':'#7f4a32');for(let q=0;q<6;q++){const v=(t*.09+q/6+sd(i,4))%1;puf(g,pf('#2b201d'),x+v*46,-h-v*42,4+v*17,.5*(1-v))}}for(let i=0;i<9;i++){const x=(i-4.5)*31,h=24+sd(i,9)*26;ob(g,x,-h,30,h+2,i%2?'#4a2820':'#5a3226');tvar(g,[[x,-h],[x+7,-h-8],[x+8,-h],[x+15,-h-8],[x+16,-h],[x+23,-h-8],[x+30,-h]],'#3a201a');for(let j=0;j<10;j++)ob(g,x+3+(j%5)*5.4,-h+5+(j/5|0)*9,2.8,4.6,sd(i*9+j,1)>.25?'#ffd277':'#2c1812')}g.restore();
+   tvar(g,[[0,186],[200,172,480,184],[480,270],[0,270]],'#6b4a30');tvar(g,[[0,214],[240,196,480,206],[480,262],[0,270]],'#a37a50');for(let i=0;i<9;i++){const x=((i*66-t*30)%594+594)%594-50;cara(g,[[x,206],[x,180]],4,'#38251a');cara(g,[[x,188],[x+66,188]],2.2,'#38251a')}for(let i=0;i<40;i++)elipsa(g,((sd(i,31)*560-t*46)%560+560)%560-40,216+sd(i,32)*46,4,1.3,i%2?'#8a6440':'#c09a6c');
+   const X=-70+ez(t/3.4)*150+t*5;postava(g,X+206,246,92,{t:'muz',k:'#5c6a3a',c:'#9ad33f',v:'#a8682f',n:1,w:t*5});postava(g,X+152,250,84,{t:'zena',k:'#8a5a4a',c:'#9ad33f',v:'#a8682f',w:t*5+1,i:t});postava(g,X+120,252,60,{t:'dite',k:'#4f6670',c:'#9ad33f',v:'#a8682f',w:t*6});
+   postava(g,X-2,248,90,{t:'muz',k:'#3f5a4a',c:'#ff9a4a',v:'#b5451d',vous:1,w:t*5+2,a:1.15});const kx=X+62,ky2=236;ob(g,kx-26,ky2-34,52,22,lg(g,0,ky2-34,0,ky2-12,'#a57a48','#5f4023'));ob(g,kx-20,ky2-48,26,15,'#6a3a2c');ob(g,kx+8,ky2-44,14,11,'#8a7a5a');cara(g,[[kx-26,ky2-20],[kx-46,ky2-26]],4,'#5f4023');cara(g,[[kx-20,ky2-12],[kx-22,ky2+10]],4,'#4a3019');toc(g,ko(13,24,['#b98a54','#7a5230','#3a2413'],'kolo'),kx+12,ky2-1,13,t*3.4);postava(g,X-50,252,56,{t:'dite',k:'#7a5a3a',c:'#ff9a4a',v:'#b5451d',w:t*6+2})}},
+ {d:22.6,mu:'rodiny',sub:SUBR,rod:1,
+  draw(g,t){const p=Math.min(5,Math.floor(t/3.7)),z=t-p*3.7,q=p<5?p+ez((z-3.25)/.45):5;
+   K.forEach((k,i)=>{const x0=(i-q)*FW;if(Math.abs(x0)>=FW)return;g.save();g.beginPath();g.rect(x0,0,FW,FH);g.clip();g.translate(x0,0);const s=1+.03*ez((t-i*3.7)/3.7);g.translate(240,150);g.scale(s,s);g.translate(-240,-150);
+    g.drawImage(vr('dum'+k,q=>{ob(q,0,0,FW,FH,lg(q,0,0,FW,0,'#b9694a','#93492f','#5c2a1b'));cihly(q,0,0,FW,FH,'#0000001f',i*5+3);for(let j=0;j<90;j++)ob(q,(sd(j,i)*80|0)*6,(sd(j,i+7)*70|0)*3.2,5,2.4,'#ffffff12');ob(q,0,224,FW,50,lg(q,0,224,0,270,'#6d625c','#38302d'));for(let j=0;j<16;j++)ob(q,j*32,224,1.4,46,'#00000040');ob(q,0,222,FW,3.4,'#8d817a');
+      trubka(q,[[-6,30],[130,30],[250,30],[360,30],[490,30]],10);trubka(q,[[452,30],[452,228]],9,MOS);
+      ob(q,34,76,104,92,'#1c100b');ob(q,40,82,92,80,lg(q,0,82,0,162,'#fff0b4','#ffb347'));tvar(q,[[40,82],[68,82],[60,120,42,162],[40,162]],'#f3e6cf');tvar(q,[[132,82],[104,82],[112,120,130,162],[132,162]],'#e6d3b4');ob(q,84.500,82,3.4,80,'#1c100b');ob(q,40,120,92,3.4,'#1c100b');ob(q,28,166,116,7,lg(q,0,166,0,173,'#e0b99a','#8d6249'));
+      oblouk(q,316,62,86,164);q.fillStyle=lg(q,316,0,402,0,...MOS);q.fill();oblouk(q,323,69,72,157);q.fillStyle='#1c100b';q.fill();oblouk(q,327,73,64,152);q.fillStyle=P[k].c;q.fill();[332,362].forEach(x=>{ob(q,x,112,24,46,'#00000022');ob(q,x,168,24,46,'#00000022');ob(q,x,112,24,2,'#ffffff40');ob(q,x,168,24,2,'#ffffff40')});kruh(q,384,164,4,'#4d3112');nyt(q,384,163.500,3.4);
+      ob(q,310,222,98,8,'#a3968e')}),0,0,FW,FH);
+    puf(g,pf('#ffd98a'),86,122,120,.28);
+    LIDE[k].forEach(([ty,x,v,o],j)=>{const ka=o.kasel&&(t-i*3.7)%1.7<.75,m=ka?Math.sin(t*26)*1.6:0;postava(g,x+m,240+(j%2)*5,v,{t:ty,c:P[k].c,i:t+j,...o,...(ka?{a:1.5,b:4.35}:{}),f:j>1&&k!=='mars'?-1:1})});g.restore()});
+  }},
+ {d:8,mu:'noc',sub:[[1.2,'„Thomasi, spíš?“ „Ano, maminko.“','„Thomas, are you asleep?“ „Yes Mother“ (Thomas Whittaker, 1884). Matka v noci skoro nespala, aby syn přišel do přádelny včas.']],
+  draw(g,t){const bl=.85+.15*Math.sin(t*11)*Math.sin(t*4.3);cely(g,vr('noc',q=>{ob(q,0,0,FW,FH,lg(q,0,0,FW,0,'#1a2434','#141a28','#0c0f19'));for(let i=0;i<11;i++)ob(q,0,i*20,FW,1.2,'#00000038');ob(q,0,214,FW,60,lg(q,0,214,0,270,'#2a2019','#120d0a'));for(let i=0;i<9;i++)cara(q,[[i*62-20,214],[i*74-60,270]],1.2,'#00000055');
+     ob(q,56,34,104,96,'#0a0706');ob(q,62,40,92,84,lg(q,0,40,0,124,'#173240','#3b6a6c'));puf(q,pf('#eef0d8'),128,66,44,.8);kruh(q,128,66,11,'#f6f3dc');[[74,44],[92,30],[110,52]].forEach(([x,h])=>ob(q,x,124-h,6,h,'#0c161d'));ob(q,62,108,92,16,'#0c161d');ob(q,106,40,3.4,84,'#0a0706');ob(q,62,80,92,3.4,'#0a0706');ob(q,50,128,116,7,'#3a2a20');
+     tvar(q,[[70,135],[150,135],[250,268],[90,268]],'#8fb0b016')}));
+   ob(g,150,150,8,84,'#4a2f1c');ob(g,356,164,8,70,'#4a2f1c');ob(g,154,196,206,18,'#5f3d24');tvar(g,[[160,172],[200,166],[204,196],[158,196]],'#d8d2c4');const n=Math.sin(t*1.7)*1.4;tvar(g,[[196,200],[204,168-n,262,166-n],[330,164,356,196],[356,206],[194,206]],lg(g,196,0,356,0,'#8a4a3c','#5a2c26'));for(let i=0;i<4;i++)cara(g,[[222+i*32,170-n+(i%3)*3],[218+i*34,204]],1.6,'#00000030');elipsa(g,187,172,13,11,'#7a4a26');elipsa(g,190,174,10.500,9.600,'#e0a883');const ot=t>3.5&&t<6.4;ot?[186,194].forEach(x=>kruh(g,x,173,1.5,'#1d120d')):[186,194].forEach(x=>cara(g,[[x-2,174],[x+2,174]],1.2,'#5a3020'));cara(g,[[187,179],[193,179]],1.1,'#8a4a34');
+   g.globalCompositeOperation='lighter';puf(g,pf('#ffab4d'),384,150,150,.55*bl);g.globalCompositeOperation='source-over';postava(g,412,250,132,{t:'zena',k:'#5a5064',c:'#d8cdbb',v:'#5b3a24',f:-1,i:t,a:1.5,drzi(q,x,y){ob(q,x-2.600,y-15,5,13,'#f4ead2');ob(q,x-7,y-3,14,3.500,'#c08a3a');elipsa(q,x,y-20,2.6,5.4,'#ffd76a');elipsa(q,x,y-19,1.3,3,'#fff6d8')}});g.globalCompositeOperation='lighter';puf(g,pf('#ffc36b'),372,158,46,.6*bl);g.globalCompositeOperation='source-over'}},
+ {d:15.5,mu:'smena',sub:[[.6,'Směna začíná před šestou ráno a trvá přes dvanáct hodin.'],[5.2,'Nitě u stroje praskají a někdo je musí rychle navazovat.'],[10.2,'To budete vy, každý na svém mobilu. Kdo nestíhá, platí pokutu.']],
+  draw(g,t){if(t<4.700){cely(g,vr('hod',q=>{ob(q,0,0,FW,FH,lg(q,0,0,0,FH,'#7a3c2b','#4b2118','#22100b'));cihly(q,0,0,FW,FH,'#00000030',9);kruh(q,243,139,116,'#120a07');kruh(q,240,134,114,lg(q,140,30,340,240,...MOS));kruh(q,240,134,98,'#4d3112');kruh(q,240,134,95,'#fff0c8');for(let i=0;i<24;i++)nyt(q,240+Math.cos(i/24*PI2)*106,134+Math.sin(i/24*PI2)*106,2.6);for(let i=0;i<60;i++){const a=i/60*PI2,v=i%5?86:80;cara(q,[[240+Math.cos(a)*v,134+Math.sin(a)*v],[240+Math.cos(a)*91,134+Math.sin(a)*91]],i%5?1.2:3.4,'#24150c')}['12','3','6','9'].forEach((s,i)=>napis(q,s,240+[0,66,0,-66][i],134+[-58,8,74,8][i],22,'#24150c'))}));
+     const z=Math.sin(t*34)*Math.max(0,1-Math.abs(t-2)/1.6);g.save();g.translate(z*1.6,0);const m=5+ez(t/1.6)*25;rucka(g,240,134,(5+m/60)/12*PI2-PI2/4,46,8);rucka(g,240,134,m/60*PI2-PI2/4,74,5);kruh(g,240,134,8,'#b8361f');kruh(g,240,134,3,'#ffe2a0');g.restore();g.globalCompositeOperation='lighter';puf(g,pf('#ffd98a'),240,134,190,.18);g.globalCompositeOperation='source-over';return}
+   const u=t-4.7;cely(g,vr('dilna',q=>{ob(q,0,0,FW,FH,lg(q,0,0,0,FH,'#4b2a1e','#2b1812','#120a07'));cihly(q,0,0,FW,150,'#00000030',21);okna(q,6,18,'#ffdc9a','#d97b3a');for(let i=0;i<6;i++)tvar(q,[[(i+.5)*80-20,104],[(i+.5)*80+20,104],[(i+.5)*80-20,270],[(i+.5)*80-90,270]],'#ffc87a12');[80,240,400].forEach(x=>{ob(q,x-6,0,12,220,lg(q,x-6,0,x+6,0,...ZEL));ob(q,x-10,10,20,7,'#c08a3a')});ob(q,0,216,FW,60,lg(q,0,216,0,270,'#4a3426','#1a100b'))}));
+   cara(g,[[0,14],[480,14]],7,'#2a2421');cara(g,[[0,12.500],[480,12.500]],1.6,'#8d8a86');[62,206,372].forEach((x,i)=>{toc(g,ko(17,24,ZEL,'rem'),x,14,17,u*5);cara(g,[[x-15,16],[x-9+i*6,62]],3.4,'#6d4426');cara(g,[[x+15,16],[x+21-i*4,62]],3.4,'#4a2c18')});
+   ob(g,84,58,330,18,lg(g,0,58,0,76,'#8d8a86','#4a4542','#1b1715'));ob(g,84,74,330,3,'#c08a3a');for(let i=0;i<15;i++)nyt(g,96+i*22,67,1.6);[84,402].forEach(x=>ob(g,x,58,13,172,lg(g,x,0,x+13,0,...ZEL)));ob(g,78,210,342,20,lg(g,0,210,0,230,'#8d8a86','#4a4542','#1b1715'));ob(g,78,209,342,3,'#c08a3a');toc(g,ko(26,16,MOS,'da'),91,222,26,u*2);toc(g,ko(26,16,MOS,'da'),407,222,26,-u*2);toc(g,ko(15,10,MED,'db'),60,196,15,-u*3.5);
+   const XX=i=>132+i*43,pr={2:[1.1,2.6],4:[3.6,4.900],1:[6.2,7.4],3:[6.2,7.8],0:[8.4,9.300],5:[8.7,9.800]};for(let i=0;i<6;i++){const x=XX(i),p=pr[i],st=u>p[0]&&u<p[1],ok=u>=p[1]&&u<p[1]+.5;if(st||ok){g.globalAlpha=st?.75:.6;ob(g,x-19,78,38,131,st?'#c4301a':'#16b5a4');g.globalAlpha=1}
+     ob(g,x-7,76,14,9,lg(g,x-7,0,x+7,0,...MOS));ob(g,x-11,178,22,31,lg(g,x-11,0,x+11,0,'#f0b98a','#a5632f','#5c3012'));ob(g,x-13,175,26,4,'#5c3012');ob(g,x-9,184+(u*40+i*7)%4,18,1.2,'#fff7e4');ob(g,x-9,192+(u*40+i*7)%4,18,1.2,'#fff7e4');ob(g,x-9,200+(u*40+i*7)%4,18,1.2,'#fff7e4');
+     if(st){const v=Math.sin(u*30+i)*3;cara(g,[[x,85],[x+v,104],[x-5+v*2,118]],2.6,'#fff');cara(g,[[x,175],[x-v,160],[x+6-v,148]],2.6,'#fff');const zb=1-(u-p[0])/(p[1]-p[0]+.25);ob(g,x-19,205,38*zb,4,'#ffc62b')}else{cara(g,[[x,85],[x,175]],2.6,'#fff');g.fillStyle='#b9aca2';for(let q=0;q<5;q++)ob(g,x-1.3,85+(u*90+q*18)%90,2.6,5,'#b9aca2')}
+     if(ok){const w=(u-p[1])/.5;kruh(g,x,132,4,'#fff');g.globalAlpha=1-w;g.strokeStyle='#fff';g.lineWidth=2.4;g.beginPath();g.arc(x,132,6+w*26,0,PI2);g.stroke();g.globalAlpha=1}
+     if(u>p[1]-.35&&u<p[1]+.25){const w=ez(1-Math.abs(u-p[1])/.3);tvar(g,[[x-3,136+20*(1-w)],[x+5,134+20*(1-w)],[x+14,176],[x+30,230],[x+6,236],[x-2,176]],'#e9b48f');elipsa(g,x+1,136+20*(1-w),4.600,5,'#f4c8a6')}}
+   postava(g,40,258,128,{t:'muz',k:'#23201f',c:'#e9ddc6',v:'#33241a',vous:1,i:t,a:u>5.4?1.5+Math.sin(t*8)*.16:.3});ob(g,27,122,22,5,'#120c0a');ob(g,30,102,17,21,'#1d1614');postava(g,446,260,84,{t:'dite',k:'#6d4a34',c:'#ffc62b',v:'#7a4a26',f:-1,i:t,a:2.3+Math.sin(t*7)*.3})}},
+ {d:12,mu:'vahy',sub:[[.6,'Za týden je výplata. Zaplatíte z ní jídlo a nájem.'],[6,'Jestli to vyjde, zjistíte sami. A co dál, o tom hlasuje celá rodina.']],
+  draw(g,t){cely(g,vr('vahy',q=>{ob(q,0,0,FW,FH,lg(q,0,0,0,FH,'#2a4a4a','#1b3032','#0b1516'));puf(q,pf('#ffc36b'),240,60,190,.38);for(let i=0;i<14;i++)ob(q,i*36,0,1.4,214,'#00000030');ob(q,0,222,FW,50,lg(q,0,222,0,270,'#7a5230','#3a2413'));ob(q,0,220,FW,4,'#b98a54');for(let i=0;i<5;i++)ob(q,0,232+i*9,FW,1,'#00000030')}));
+   const tk=t<2.8?-.17*ez(t/2):-Math.cos((t-2.8)*1.9)*(.06+.11*Math.exp((2.8-t)/3)),kyv=tk+Math.sin(t*3.4)*.012,cx=240,cy=62,R=128;
+   ob(g,cx-6,cy,12,152,lg(g,cx-6,0,cx+6,0,...MOS));tvar(g,[[cx-46,222],[cx-30,206,cx-8,204],[cx+8,204],[cx+30,206,cx+46,222]],lg(g,cx-46,0,cx+46,0,...MOS));toc(g,ko(22,14,MOS,'va'),cx,cy+86,22,-kyv*5);toc(g,ko(12,9,MED,'vb'),cx+30,cy+94,12,kyv*9);
+   const dx=Math.cos(kyv)*R,dy=Math.sin(kyv)*R,mis=(x,y,f)=>{[[-40,0],[40,0]].forEach(([a])=>cara(g,[[x,y],[x+a,y+70]],1.3,'#e8d9b0'));f(x,y+72);tvar(g,[[x-47,y+70],[x+47,y+70],[x+34,y+90,x,y+90],[x-34,y+90,x-47,y+70]],lg(g,x-47,0,x+47,0,...MOS));ob(g,x-48,y+69,96,3,'#ffe2a0')};
+   g.save();g.translate(cx,cy);g.rotate(kyv);tvar(g,[[-R-6,-4],[-20,-9],[20,-9],[R+6,-4],[R+6,3],[20,8],[-20,8],[-R-6,3]],lg(g,0,-9,0,8,...MOS));for(let i=-5;i<6;i++)nyt(g,i*22,-.5,1.8);g.restore();kruh(g,cx,cy,11,'#4d3112');nyt(g,cx,cy,8);
+   mis(cx-dx,cy-dy,(x,y)=>{const n=Math.min(20,Math.floor(t*9));for(let i=0;i<n;i++){const X=x-30+(i%4)*20,Y=y-4-(i/4|0)*4.6;elipsa(g,X,Y,9,3,'#6d6a66');elipsa(g,X,Y-1.6,9,3,'#e6e6e0');elipsa(g,X,Y-1.6,5.5,1.6,'#c2c2ba')}});
+   mis(cx+dx,cy+dy,(x,y)=>{const a=ez((t-2.3)/.5);if(t>2.3){const Y=y-(1-a)*80;ob(g,x+2,Y-30,32,30,lg(g,x,0,x+34,0,'#c1714f','#7a3c2b'));tvar(g,[[x-2,Y-29],[x+18,Y-46],[x+38,Y-29]],'#3a3c44');ob(g,x+7,Y-15,8,15,'#2a1a12');ob(g,x+20,Y-21,9,9,'#ffd277');elipsa(g,x-22,Y-9,20,10,'#8a5426');elipsa(g,x-23,Y-11,18,8,'#c98a48');[-32,-24,-16].forEach(q=>cara(g,[[x+q,Y-16],[x+q+5,Y-7]],1.600,'#7a4a20'))}});
+   const cd=(x,s,a)=>{if(a<=0)return;g.globalAlpha=Math.min(1,a);g.fillStyle=lg(g,0,226,0,250,'#ffe9b4','#d9a650','#8a5a20');g.beginPath();g.roundRect(x-58,227,116,24,4);g.fill();g.strokeStyle='#2a1608';g.lineWidth=1.4;g.stroke();napis(g,s,x,244.500,13,'#2a1608');g.globalAlpha=1};cd(112,'mzda',(t-1.8)*2);cd(368,'jídlo a nájem',(t-3)*2);
+   const zv=q=>t>q?2.5*ez((t-q)/.5)+Math.sin(t*5+q)*.08:.1,vj=ez((t-5.4)/.8);postava(g,26-(1-vj)*70,276,142,{t:'muz',k:'#6a5138',c:'#ffc62b',v:'#8d8780',vous:1,i:t,a:zv(7)});postava(g,455+(1-vj)*70,276,134,{t:'zena',k:'#54606b',c:'#ffc62b',v:'#4a2f1f',f:-1,i:t+1,a:zv(7.8)});
+   if(t>4){g.globalAlpha=ez((t-4)/.6);const v=38+Math.sin(t*3)*2;napis(g,'?',242,42,v,'#2a1608');napis(g,'?',240,40,v,'#ffdf9c');g.globalAlpha=1}}},
+ {d:11,mu:'nite',sub:[[.6,'Když jiné rodině pomůžete, vznikne mezi vámi nit.'],[5,'Až bude zle, přinese vám jídlo. I taková nit se ale může přetrhnout.']],
+  draw(g,t){const m=mestoF(g,2,120,206-ez(t/11)*8,236-ez(t/11)*14,t),y0=m.L.Z-42,N=[[0,3,.9],[4,5,1.9],[1,2,2.900],[0,5,3.7],[2,4,4.4]];
+   N.forEach(([a,b,s],i)=>{const u=ez((t-s)/1);if(u<=0)return;const xa=DX(K[a])+17,xb=DX(K[b])+17,v=24+Math.abs(xa-xb)*.42,rz=i===2?Math.max(0,t-7.6):0,bod=q=>{const w=1-q;return[m.x(w*w*xa+2*w*q*(xa+xb)/2+q*q*xb),m.y(y0-2*w*q*v)+(rz?Math.min(1,rz)*(rz*46)*Math.sin(Math.PI*Math.min(q,1-q)):0)]};
+     const dr=(o,d)=>{const c=[];for(let q=0;q<=24;q++)c.push(bod(o+(d-o)*q/24));cara(g,c,6,'#1c1210');cara(g,c,2.900,rz?'#ff8a6a':'#ffffff')};if(rz){const w=.5-Math.min(.42,rz*.2);dr(0,w);dr(1-w,1)}else dr(0,u);[[xa,K[b]],[xb,K[a]]].forEach(([x,k],j)=>{if(j&&u<.98)return;kruh(g,m.x(x),m.y(y0),6,'#1c1210');kruh(g,m.x(x),m.y(y0),4.4,P[k].c)});
+     if(!rz&&u>=.98&&t>5.4){const q=(t*.32+i*.23)%1,[x,y]=bod(i%2?q:1-q);elipsa(g,x,y,7,4.6,'#7a4a20');elipsa(g,x-.6,y-1,6,3.400,'#d9a05a')}})}},
+ {d:12.5,mu:'plakat',sub:[[.6,'A na zdech přibývají plakáty. Každý slibuje, že váš život změní.'],[7.600,'Komu uvěříte?']],
+  draw(g,t){cely(g,vr('zed',q=>{ob(q,0,0,FW,FH,lg(q,0,0,FW,FH,'#6d5a50','#4a3a34','#1f1714'));cihly(q,0,0,FW,FH,'#0000003a',31);cihly(q,0,0,FW,FH,'#ffffff0c',77);ob(q,0,232,FW,40,lg(q,0,232,0,270,'#3a3330','#171210'))}));g.globalCompositeOperation='lighter';puf(g,pf('#ffb45a'),240,20,260,.4+.03*Math.sin(t*8));g.globalCompositeOperation='source-over';
+   [['Každý sám','Pomoz si!','#e9e2d2','#2b2422',45,44,-.04],['Podpůrný spolek','V nemoci spolu','#f1dcae','#5b3214',123,56,.03],['Chartisté','Hlas pro dělníky','#cfe3cf','#14432c',201,45,-.025],['Odbory','Držme spolu','#ffd977','#3a2405',279,57,.035],['Socialisté','Továrny všem','#ffb08c','#5e1708',357,44,-.03],['Komunisté','Změnit všechno','#e0402c','#fff2df',435,55,.025]].forEach(([a,b,c,i,x,y,r],n)=>{const s=.9+n*.85+(n===5?.3:0),u=ez((t-s)/.28);if(u<=0)return;const v=(2.1-1.1*u)*.84;g.save();g.translate(x,y+46);g.rotate(r*u+(1-u)*.3);g.scale(v,v);g.globalAlpha=u;ob(g,-42,-43,88,94,'#00000055');ob(g,-45,-46,90,94,c);ob(g,-45,-46,90,94,lg(g,-45,-46,45,48,'#ffffff30','#00000000','#00000030'));g.strokeStyle=i;g.lineWidth=1.6;g.strokeRect(-41,-42,82,86);const w=a.split(' ');w.length>1?(napis(g,w[0],0,-22,12.500,i),napis(g,w[1],0,-7,12.500,i)):napis(g,a,0,-15,a.length>8?13:15,i);ob(g,-26,2,52,1.600,i);g.font='700 8.500px Archivo,system-ui,sans-serif';g.textAlign='center';g.fillStyle=i;g.fillText(b,0,15);for(let q=0;q<3;q++)ob(g,-30+q*4,23+q*5,60-q*8,1.8,i+'88');g.restore()});
+   K.forEach((k,j)=>{const[ty,,v,o]=LIDE[k][j===4?0:j%2];postava(g,44+j*78,276,v*.86,{t:ty,c:P[k].c,...o,n:0,f:j%2?-1:1,i:t+j,a:t>8.5?(j%3===0?2.4+Math.sin(t*5+j)*.2:.2):.1})})}},
+ {d:6.5,mu:'titul',end:1,sub:[[.7,'Čtyři kola, dvacet let. Dokážete svou rodinu protáhnout?']],draw(g,t){const u=ez(t/5);mestoF(g,0,120,214-u*106,232-u*8,t);const z=ez((t-4.300)/1);if(z>0){g.globalAlpha=.6*z;ob(g,0,0,FW,FH,'#120a07');g.globalAlpha=1}}}];
+
+// ---------- Hudba předehry: skládá ji prohlížeč ----------
+const DEG=[110,130.8,146.8,164.8,196,220,261.6,293.7,329.6,392,440,523.3,587.3,659.3,784,880];
+const MU={
+ ves:{b:.5,L:16,pl:[[0,5],[1,8],[2,10],[3,8],[4,6],[5,9],[6,11],[7,9],[8,4],[9,8],[10,9],[11,8],[12,5],[13,8],[14,10],[15,8]],fl:[[4,13,2],[6,12,1],[7,11,1],[8,10,3],[12,11,1.5],[14,10,2]],pad:[[0,0,16]]},
+ stroj:{b:.24,L:16,dr:[[0,1],[4,.8],[8,1],[10,.5],[12,.9],[14,.6]],kl:[[2,.6],[6,.7],[9,.5],[11,.6],[13,.7],[15,.8]],sh:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],hn:[[0,0,6],[8,1,6]]},
+ cesta:{b:.45,L:16,dr:[[0,.8],[2,.35],[4,.6],[6,.35],[8,.8],[10,.35],[12,.6],[14,.35]],pl:[[0,5],[1,7],[2,8],[4,6],[5,8],[6,9],[8,5],[9,8],[10,10],[12,9],[13,8],[14,6]],fl:[[2,10,2],[5,11,1],[6,12,2],[10,13,2],[13,11,2]],pad:[[0,0,8],[8,1,8]]},
+ rodiny:{b:.31,L:12,pl:[[0,5],[1,8],[2,10],[3,8],[4,6],[5,8],[6,11],[7,8],[8,4],[9,8],[10,9],[11,8]],dr:[[0,.6],[6,.4]],kl:[[3,.22],[9,.22]],fl:[[0,13,2],[6,12,2]],pad:[[0,0,12]]},
+ noc:{b:.75,L:12,pad:[[0,0,6],[0,3,6],[6,1,6]],pl:[[1,13],[3,12],[5,10],[7,11],[9,8]]},
+ smena:{b:.2,L:16,zv:[2],dr:[[0,.9],[4,.7],[8,.9],[12,.7]],kl:[[0,.3],[2,.55],[3,.35],[4,.3],[6,.55],[8,.3],[10,.55],[11,.35],[12,.3],[14,.6]],sh:[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],hn:[[0,3,3],[8,4,3]],pad:[[0,0,16]]},
+ vahy:{b:.5,L:12,pl:[[0,5],[1.5,6],[3,8],[4.5,6],[6,4],[7.5,6],[9,7],[10.500,6]],kl:[[0,.3],[3,.18],[6,.3],[9,.18]],pad:[[0,0,6],[6,1,6]],hn:[[6,3,4]]},
+ nite:{b:.5,L:16,pl:[[0,8],[1,10],[2,13],[3,10],[4,9],[5,11],[6,14],[7,11],[8,8],[9,10],[10,12],[11,10],[12,6],[13,9],[14,11],[15,9]],fl:[[4,13,3],[10,12,2],[12,11,3]],pad:[[0,0,8],[0,3,8],[8,1,8]]},
+ plakat:{b:.3,L:16,dr:[[0,1],[3,.5],[4,.8],[6,.5],[7,.5],[8,1],[11,.5],[12,.8],[14,.6],[15,.6]],kl:[[4,.4],[12,.4]],hn:[[0,5,2.500],[3,7,1],[4,8,3],[8,6,2.500],[11,7,1],[12,5,3]],sh:[0,2,4,6,8,10,12,14],pad:[[0,0,16]]},
+ titul:{b:1,L:99,zv:[0],dr:[[0,1.3],[.25,.8],[.5,1.2]],kl:[[0,.6]],pad:[[0,0,6],[0,3,6],[0,5,6]],fl:[[.8,10,1],[1.8,11,.7],[2.500,13,3]]}};
+let busF=null,sumB=null;
+function hudba(n,d){if(!AC)return;hudbaKonec();if(!sumB){sumB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const q=sumB.getChannelData(0);for(let i=0;i<q.length;i++)q[i]=Math.random()*2-1}
+  const bus=busF=AC.createGain(),m=MU[n],t0=AC.currentTime+.06;bus.gain.value=1.25;bus.connect(mst);
+  const env=(t,a,l,r,v)=>{const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,t+Math.max(a,l));g.gain.linearRampToValueAtTime(.0001,t+Math.max(a,l)+r);g.connect(bus);return g},pad=(t,v,del)=>{const g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+del);g.connect(bus);return g};
+  const osc=(ty,f,t,e,to)=>{const o=AC.createOscillator();o.type=ty;o.frequency.setValueAtTime(f,t);o.connect(to);o.start(t);o.stop(e);return o},lp=(f,to,ty='lowpass')=>{const q=AC.createBiquadFilter();q.type=ty;q.frequency.value=f;q.connect(to);return q},nz=(t,l,to)=>{const s=AC.createBufferSource();s.buffer=sumB;s.start(t,Math.random());s.stop(t+l);s.connect(to)};
+  for(let k=0;k*m.L*m.b<d;k++){const T=t0+k*m.L*m.b,kaz=(a,f)=>(a||[]).forEach(x=>{const b=Array.isArray(x)?x:[x];if(T+b[0]*m.b<t0+d-.4)f(T+b[0]*m.b,...b.slice(1))});
+    kaz(m.fl,(t,i,l)=>{const L=l*m.b;osc('triangle',DEG[i],t,t+L+.4,env(t,.07,L*.8,.18,.15));nz(t,L*.8,lp(DEG[i]*2,env(t,.03,L*.5,.1,.04),'bandpass'))});
+    kaz(m.hn,(t,i,l)=>{const L=l*m.b;[1,1.004].forEach(q=>osc('sawtooth',DEG[i]*q,t,t+L+.4,lp(780,env(t,.05,L*.8,.2,.11))))});
+    kaz(m.pl,(t,i)=>{const g=pad(t,.15,.8);osc('triangle',DEG[i],t,t+.85,g);osc('sine',DEG[i]*2.003,t,t+.85,g)});
+    kaz(m.dr,(t,v)=>{const o=osc('sine',118,t,t+.4,pad(t,.6*v,.36));o.frequency.exponentialRampToValueAtTime(46,t+.16)});
+    kaz(m.kl,(t,v)=>{const g=pad(t,.16*v,.16);osc('square',540,t,t+.18,lp(2600,g,'bandpass'));osc('square',811,t,t+.18,lp(3300,g,'bandpass'));nz(t,.04,lp(4200,pad(t,.25*v,.05),'highpass'))});
+    kaz(m.sh,t=>nz(t,.06,lp(3000,env(t,.004,.02,.04,.05),'bandpass')));
+    kaz(m.pad,(t,i,l)=>{const L=Math.min(l*m.b,t0+d-t);[1,1.006].forEach(q=>osc('sawtooth',DEG[i]*q,t,t+L+.9,lp(420,env(t,.5,L*.8,.7,.055))))});
+    if(!k)kaz(m.zv,t=>[0,.55,1.1].forEach(x=>{osc('sine',880,t+x,t+x+1.2,pad(t+x,.22,1.1));osc('sine',2210,t+x,t+x+.7,pad(t+x,.09,.6))}))}}
+function hudbaKonec(){if(!busF)return;const o=busF;busF=null;o.gain.setTargetAtTime(0,AC.currentTime,.09);setTimeout(()=>o.disconnect(),700)}
+// ---------- Přehrávač ----------
+let fs=-1,ft=0,fr=0,fl0=0,fpau=0;
+const DELKA=FILM.reduce((a,x)=>a+x.d,0);
+function filmPause(p){fpau=p;$('fp').textContent=p?'Pokračovat':'Pauza';if(AC)p?AC.suspend():AC.resume()}
+function filmGo(s){fs=Math.max(0,Math.min(FILM.length-1,s));ft=0;$('fs').innerHTML='';$('fs').dataset.i='';$('ft').hidden=true;$('fn').hidden=true;filmPause(0);hudba(FILM[fs].mu,FILM[fs].d)}
+function filmOpen(){zvuk();stop();$('film').hidden=false;$('fm').textContent=mute?'Zapnout zvuk':'Vypnout zvuk';filmGo(0);fl0=performance.now();cancelAnimationFrame(fr);fr=requestAnimationFrame(filmTick);$('fp').focus()}
+function filmClose(){cancelAnimationFrame(fr);fs=-1;$('film').hidden=true;filmPause(0);hudbaKonec();$('pre')?.focus()}
+function filmTick(n){if(fs<0)return;const dt=Math.min(.1,(n-fl0)/1000);fl0=n;if(!fpau)ft+=dt;let s=FILM[fs];if(ft>=s.d&&!s.end){filmGo(fs+1);s=FILM[fs]}kresliFilm(s,ft);
+  if(s.end&&ft>4.6&&$('ft').hidden){$('ft').hidden=false;$('fz').focus()}fr=requestAnimationFrame(filmTick)}
+function kresliFilm(s,t){const g=$('fc').getContext('2d');g.setTransform(FK,0,0,FK,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';s.draw(g,t);g.globalAlpha=1;
+  cely(g,vr('vin',q=>{const v=q.createRadialGradient(240,135,120,240,135,300);v.addColorStop(0,'#0000');v.addColorStop(1,'#0a0503b8');q.fillStyle=v;q.fillRect(0,0,FW,FH)}));
+  const b=Math.max(1-t/.5,s.end?0:1-(s.d-t)/.45);if(b>0){g.globalAlpha=Math.min(1,b);ob(g,0,0,FW,FH,'#000');g.globalAlpha=1}
+  if(s.rod){const i=Math.min(5,Math.floor(t/3.7)),k=K[i],v=t-i*3.7<3.3||i===5;$('fn').hidden=!v;$('fn').textContent=P[k].j;$('fn').style.background=P[k].c}
+  let c='';s.sub.forEach((q,i)=>{if(t>=q[0]&&t<(s.end?99:s.d-.3))c=String(i)});const e=$('fs');if(e.dataset.i!==c){e.dataset.i=c;const q=s.sub[c];e.innerHTML=q?`<span>${q[1]}</span>${q[2]?`<small>${q[2]}</small>`:''}`:''}
+  $('fg').style.width=(FILM.slice(0,FILM.indexOf(s)).reduce((a,x)=>a+x.d,0)+Math.min(t,s.d))/DELKA*100+'%'}
+
+
+// ---------- PROJEKTOR ----------
+let S=null,bus=null,unbus=null,T=null,left=0,arm=0,stavTxt='',tryOff=null,tryK='barn',pubT=0;
+const TIMES={k:80,n:130,d:200};
+const kazdy=v=>Object.fromEntries(K.map(k=>[k,typeof v==='function'?v(k):v]));
+const fresh=()=>({ver:2,g:rnd(1e6),ph:'set',r:0,mode:'',kod:'',tm:'n',hum:kazdy(1),N:families(),nit:NIT0.map(x=>x.slice()),ST:{},pl:kazdy(()=>({})),ord:kazdy(()=>[]),wage:kazdy(0),res:null,man:0,mw:{},mr:{},vyb:null,vm:{},bv:null,db:DB||'',old:[]});
+const h1=()=>K.filter(k=>S.hum[k]),paper=()=>S.mode==='pap'||S.man;
+const hraci=(k,x)=>Object.values(S.pl[k]).map(p=>p[x]).filter(Boolean),pocet=k=>S.ord[k].length;
+// Nejvyšší počet hráčů v rodině. Teprve když jsou plné všechny hrající rodiny, přidá se každé po jednom místě, aby nikdo nezůstal venku.
+const MAXC=6,strop=()=>{const m=Math.min(...K.filter(k=>(S.vyb||S.hum)[k]).map(pocet));return m>=MAXC&&m<30?m+1:MAXC};
+// Kolik lidí žije v rodině: podle počtu hráčů, nejméně 3 a nejvýš 8. Bez mobilů a u rodin, za které hraje počítač, 5.
+const velikost=k=>S.mode==='mob'&&S.hum[k]&&pocet(k)?Math.max(3,Math.min(8,pocet(k))):5;
+const HL={rad:'roz',sm:'sm',vol:'vol'};
+function pokuta(k){const a=hraci(k,'sm');if(a.length)return a.reduce((s,x)=>s+Math.max(0,Math.min(6,x.p)-x.o),0)/a.length;if(S.mw[k]!==undefined)return S.mw[k];return S.hum[k]?3:1+rnd(5)}
+const mzda=(k,p)=>P[k].mz-Math.round(p*(k==='dunn'?.5:1));
+function views(){const o={_:{ph:S.ph,r:S.r,g:S.g,hum:S.vyb||S.hum,n:kazdy(pocet),max:strop()}},N=kazdy(k=>[S.N[k].m,S.N[k].z]);
+  K.forEach(k=>{const n=S.N[k],h=S.ph==='rad'?hraci(k,'roz').map(x=>clean(x,k,S.r)):[];let hl=null;if(h.length){hl={n:h.length,w:cleni(k,S.r,S.ST).map((_,i)=>h.filter(x=>x.w[i]).length),c:{}};h.forEach(x=>hl.c[x.c]=(hl.c[x.c]||0)+1)}
+    o[k]={ph:S.ph,r:S.r,g:S.g,N,F:{n:n.n||5,m:n.m,z:n.z,spo:n.spo,dru:n.dru},ST:{des:S.ST.des||0,pri:S.ST.pri||0},nit:nitky(S.nit,k),cl:Object.fromEntries(S.ord[k].map((s,i)=>[s,i])),pn:pocet(k),max:strop(),w:S.wage[k],hl,me:(S.ph==='bit'||S.ph==='dej')&&S.res?S.res.p[k]:null,log:['vys','pot','zav'].includes(S.ph)?n.log:null}});return o}
+function pub(){clearTimeout(pubT);pubT=0;if(bus)bus.put('view',views())}
+const pubBrzy=()=>{if(!pubT)pubT=setTimeout(pub,400)};
+function link(){if(unbus)unbus();unbus=null;bus=null;if(S.mode==='test')bus=mem();if(S.mode==='mob'&&S.db)bus=fire(S.db,S.kod,ok=>{const t=ok?'':'Mobily teď nejsou připojené, zkouším to znovu.';if(t!==stavTxt){stavTxt=t;if($('net'))$('net').textContent=t}});
+  if(bus){pub();unbus=bus.on('in',inbox)}}
+const cis=(x,m)=>Math.max(0,Math.min(m,x|0));
+function inbox(I){if(!I||typeof I!=='object')return;let ch=0,nw=0;K.forEach(k=>{const F=I[k];if(!F||typeof F!=='object')return;Object.keys(F).forEach(s=>{const m=F[s];if(!/^[a-z0-9]{4,12}$/.test(s)||!m||typeof m!=='object')return;
+    if(!S.pl[k][s]){if(pocet(k)>=strop())return;K.forEach(x=>{if(x!==k&&S.pl[x][s]){delete S.pl[x][s];S.ord[x]=S.ord[x].filter(q=>q!==s)}});S.pl[k][s]={};S.ord[k].push(s);S.hum[k]=1;nw=1}
+    if(m.r!==S.r)return;const p=S.pl[k][s],put=(q,v)=>{if(JSON.stringify(p[q])!==JSON.stringify(v)){p[q]=v;ch=1}};
+    if(S.ph==='sm'&&m.sm)put('sm',{p:cis(m.sm.p,99),t:cis(m.sm.t,200),o:m.sm.o?1:0});
+    if(S.ph==='rad'&&m.go&&m.roz)put('roz',clean(m.roz,k,S.r));
+    if(S.ph==='vol'&&m.vg&&m.vol&&PR.hasOwnProperty(m.vol.p)&&DU.hasOwnProperty(m.vol.d))put('vol',{p:m.vol.p,d:m.vol.d})})});
+  if(nw||ch){pubBrzy();save();lista();if(S.ph==='lob')pan();else if(HL[S.ph])wait()}}
+function hlasyPocitace(){const o=[];K.forEach(k=>{if(S.hum[k])return;const n=S.N[k],bida=n.log.reduce((a,x)=>a+x.h+2*x.ch,0)+(10-n.z)/2,nt=nitky(S.nit,k);for(let i=0;i<5;i++){const v={sam:3-bida*.3+(nt?0:1),odb:2+nt*.7,soc:1+bida*.35,kom:.4+bida*.3};let x=Math.random()*Object.values(v).reduce((a,b)=>a+Math.max(.1,b),0),p='odb';for(const q in v){p=q;if((x-=Math.max(.1,v[q]))<0)break}
+    o.push({k,p,d:p==='sam'?'sil':p==='odb'?(nt?'nit':'str'):shuf(['hla','det','moc','str'])[0]})}});return o}
+const NEXT={lob:'ev',ev:'sm',po:'rad',rad:'bit',bit:'dej',vol:'vys',vys:'pot',pot:'zav'};
+function go(ph){const{old,...c}=S;S.old=[...old.slice(-10),JSON.stringify(c)];stop();stavTicho();smT=0;
+  if(S.ph==='lob'&&S.mode==='mob')S.hum=kazdy(k=>S.vyb[k]&&pocet(k)?1:0);
+  if(ph==='po')S.uk=0;
+  if(ph==='ev'){K.forEach(k=>S.N[k].n=velikost(k));K.forEach(k=>Object.values(S.pl[k]).forEach(p=>{delete p.sm;delete p.roz}));S.res=null;S.man=0;S.mw={};S.mr={}}
+  if(S.ph==='sm'&&S.r<3)K.forEach(k=>S.wage[k]=mzda(k,pokuta(k)));if(S.r===3)K.forEach(k=>S.wage[k]=0);
+  if(ph==='bit'){const R=kazdy(k=>S.hum[k]?vetsina(hraci(k,'roz'),k,S.r)||clean(S.mr[k],k,S.r):clean(bot(S.N,S.nit,k,S.r,S.ST,S.wage[k]),k,S.r));S.res=play(S.N,S.nit,S.r,S.ST,S.wage,R)}
+  if(ph==='vol')S.bv=hlasyPocitace();
+  S.ph=ph;if(ph==='sm'&&S.r<3){smD=delka(S.r,S.ST.des);smT=performance.now()+3000;zvonek();setTimeout(()=>S.ph==='sm'&&smT&&stavBezi(S.r,smT,smD),3000)}
+  if(ph==='rad'){left=TIMES[S.tm];T=setInterval(tick,1000)}draw();pub()}
+function next(){if(S.ph==='po'&&!S.r&&!S.uk){S.uk=1;save();draw()}else if(S.ph==='dej'){if(S.r<3){S.r++;go('ev')}else go('vol')}else if(S.ph==='sm')go(S.r<3?'po':'rad');else if(NEXT[S.ph])go(NEXT[S.ph])}
+const clock=()=>`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+function stop(){clearInterval(T);T=null}
+function tick(){left--;const m=$('tm');if(m){m.textContent=clock();m.className=left<=10?'low':''}if(left<=0){stop();zvonek();if($('tg'))$('tg').textContent='Přidat 30 s'}}
+const timer=()=>`<div class="tmr"><span id="tm" class="${left<=10?'low':''}" role="timer">${clock()}</span><button class="gh" id="tg">${T?'Zastavit čas':left>0?'Spustit čas':'Přidat 30 s'}</button></div>`;
+function wait(){const e=$('wt'),q=HL[S.ph];if(!e||!q)return;const a=h1().filter(pocet);
+  e.innerHTML=a.length?`<p class="sm">${S.ph==='sm'?'Směnu dokončili':'Hlasovali'}:</p><div class="lf six">${a.map(k=>`<div style="background:${P[k].c}"><b>${P[k].j}</b>${hraci(k,q).length} z ${pocet(k)}</div>`).join('')}</div>`:'';
+  if(paper()&&$('mn')){const x=document.activeElement?.id;$('mn').innerHTML=rucne();if(x)$(x)?.focus()}}
+function rucne(){if(S.ph==='vol')return`<div class="man">${Object.keys(PR).map(q=>`<div><b class="fam" style="background:${PR[q].c};width:9em">${PR[q].j}</b><span class="sg"><button data-v="${q}" data-n="-1" id="v-${q}-m" aria-label="${PR[q].j}: ubrat">−</button><button data-v="${q}" data-n="1" id="v-${q}-p" aria-label="${PR[q].j}: přidat">+</button></span><b>${S.vm[q]||0}</b></div>`).join('')}</div>`;
+  return`<div class="man">${h1().map(k=>{if(S.ph==='sm')return`<div>${fam(k)}<span class="sg">${[[0,'výborně'],[3,'ušlo to'],[6,'špatně']].map(x=>`<button data-m="w" data-k="${k}" data-c="${x[0]}" id="w-${k}-${x[0]}" aria-pressed="${S.mw[k]===x[0]}">${x[1]}</button>`).join('')}</span></div>`;
+    const o=S.mr[k]||{w:[]};return`<div>${fam(k)}<span class="sg">${cleni(k,S.r,S.ST,S.N[k].n).map((x,i)=>`<button data-m="p" data-k="${k}" data-c="${i}" id="p-${k}-${i}" aria-pressed="${!!o.w[i]}">${x.j.split(/[ ,]/)[0]} +${x.s}</button>`).join('')}</span><span class="sg">${VO[S.r].map(x=>`<button data-m="c" data-k="${k}" data-c="${x[0]}" id="c-${k}-${x[0]}" aria-pressed="${o.c===x[0]}">${VT[x[0]].j}</button>`).join('')}</span><select id="d-${k}" data-k="${k}" aria-label="${P[k].j}: dar"><option value="">bez daru</option>${K.filter(x=>x!==k).map(x=>`<option value="${x}" ${o.d===x?'selected':''}>2 s pro ${P[x].j}</option>`).join('')}</select></div>`}).join('')}</div>`}
+const cit=e=>`<div class="src"><q>${e.cz}</q><i lang="en">${e.en}</i><small>${e.zd}</small></div>`;
+const dal=(t,x='')=>`<div class="act"><button class="go" id="nx">${t}</button>${x}</div>`,rb=()=>S.mode==='pap'?'':`<button class="gh" id="mt">${S.man?'Skrýt ruční zadání':'Zadat ručně'}</button>`;
+function pan(){const e=EV[S.r],R=S.res;let h='';
+ if(S.ph==='set')h=`<h2>Anglie 1833 až 1853</h2><p class="lead">Šest rodin začíná v továrním městě Millbridge. Jak se tu bude žít, zjistí každá sama.</p>
+ <div class="ru"><p><b>Směna:</b> každý na svém mobilu navazuje přetržené nitě. Stroj zrychluje a za nitě, které utečou, je pokuta.</p><p><b>Výplata:</b> mzda rodiny se počítá z průměru všech jejích členů. Platí se z ní nájem a jídlo pro všechny, kdo jsou doma.</p><p><b>Rodinná rada:</b> co uděláte dál a koho podpoříte? Hlasuje každý, platí většina.</p><p><b>Nitě mezi domy:</b> komu pomůžete, ten vám v nouzi přinese jídlo.</p></div>
+ <div class="act" style="margin:0"><button class="go" id="pre">Pustit předehru</button><span>Film se zvukem, necelé 2 minuty.</span></div>
+ <div class="md"><button data-mode="test" style="background:#4fd6c6"><b>Vyzkoušet hned</b>S jedním mobilem vedle plátna, zbytek hraje počítač.</button><button data-mode="mob" style="background:#ffc62b"><b>Hrát s mobily</b>Každý žák na svém, připojí se QR kódem.</button><button data-mode="pap" style="background:#ff93bb"><b>Hrát bez mobilů</b>Směna se tleská, rozhodnutí zadá učitel.</button></div>
+ ${S.need?`<div class="src"><b>V náhledu v Claude se mobily nepřipojí.</b><span>Hra k tomu musí běžet na vlastní adrese, stejně jako Čí budou Andy na GitHubu. Tady si ji můžete vyzkoušet s jedním mobilem vedle plátna.</span></div>`:''}
+ <div class="set"><b>Hrají rodiny:</b>${K.map(k=>`<label><input type="checkbox" id="g-${k}" data-h="${k}" ${S.hum[k]?'checked':''}>${P[k].j}</label>`).join('')}<label>Rodinná rada <select id="tmp">${[['k','rychlá (80 s)'],['n','běžná (130 s)'],['d','pomalá (200 s)']].map(x=>`<option value="${x[0]}" ${S.tm===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></label></div>
+ <details><summary>Pro učitele: prameny a co hra zjednodušuje</summary><ul class="sm"><li><b>Citace jsou doslovné</b>, český překlad je pracovní. Whittaker, Arnold, Stonelake, Stott a Howard: ${HU}. Provolání dětí: ${GH}. Engels a Manifest jsou v anglickém překladu z konce 19. století.</li><li><b>Smyšlené je</b> město Millbridge, šest rodin, jejich příběhy a všechna pravidla. Vzorem je Preston v Lancashiru.</li><li><b>Částky</b> jsou zaokrouhlené pro hru. Opírají se o mzdy, které Humphries uvádí pro roky 1821–1850: dospělý v továrně 20 až 25 šilinků týdně, žena asi 6 až 8, dítě u stroje 1,5 až 6. Náklady jsou odhad: dospělý 4 šilinky, dítě 2, bydlení 8. Rodina má tolik lidí, kolik má hráčů (nejméně 3, nejvýš 8), bez mobilů pět. Každý dospělý kromě rodičů si přivydělá 4 šilinky.</li><li><b>Na schodek mají žáci přijít sami.</b> První výplata proto ukáže rodinám jen účet a srovnání se odkryje až dalším kliknutím.</li><li><b>Hra tvrdí víc, než víme:</b> dopady petic, spolků a stávek jsou zjednodušené. Dobré je se na to se žáky zeptat.</li><li><b>Hlasování v závěru</b> je za postavu, ne za žáka. Hra nesbírá jména.</li></ul></details>`;
+ if(S.ph==='lob'&&S.mode==='pap')h=`<h2>Kdo jste</h2><p class="lead">Rozdělte se do šesti rodin. V rodině ať má každý svou postavu.</p><div class="ru">${K.map(k=>`<div style="background:${P[k].c};padding:.5em .7em;line-height:1.25"><b>${P[k].j}</b><br><span class="sm">${P[k].kdo}<br>${P[k].cl.slice(0,5).map(x=>`${x[0]} (${x[1]})`).join(', ')}</span></div>`).join('')}</div>${dal('Začít hru','<button class="gh" id="pre">Pustit předehru</button>')}`;
+ if(S.ph==='lob'&&S.mode!=='pap'){const url=location.href.split('#')[0].split('?')[0]+'#'+S.kod;let q='';try{const c=qrcode(0,'M');c.addData(url);c.make();q=c.createSvgTag({cellSize:4,margin:8,scalable:true})}catch(x){}
+  h=`<h2>Připojte se mobilem</h2><div class="lob"><div id="qr">${q}</div><div><p>Každý na svém. Naskenujte kód a vyberte si rodinu. Hra vám dá postavu.</p><p class="sm" style="overflow-wrap:anywhere">${url}</p><p class="dn" id="net">${stavTxt}</p></div></div><div class="lf">${K.map(k=>`<div style="background:${P[k].c}"><b>${P[k].j}</b>${!S.hum[k]?'hraje počítač':pocet(k)>=strop()?'plno: '+pocet(k):pocet(k)?`hráčů: ${pocet(k)} z ${strop()}`:'zatím nikdo'}</div>`).join('')}</div>${dal('Začít hru','<button class="gh" id="pre">Pustit předehru</button><span class="sm">Za rodinu, ke které se nikdo nepřipojí, bude hrát počítač. Kdo přijde pozdě, připojí se kdykoli stejným kódem.</span>')}`}
+ if(S.ph==='ev')h=`<h2>${e.rok}: ${e.t}</h2><p class="lead">${e.d}</p>${e.cz2?`<div class="two">${cit(e)}${cit({cz:e.cz2,en:e.en2,zd:e.zd2})}</div>`:cit(e)}<p class="ask">${e.q}</p>${dal(S.r<3?'Pustit stroje':'Jít ke bráně')}`;
+ if(S.ph==='sm'&&S.r===3)h=`<h2>Ticho</h2><p class="lead">Brána je zamčená a stroje stojí. Žádná směna, žádná výplata. V ulicích Millbridge zůstaly tisíce lidí.</p>${dal('Svolat rodinnou radu')}`;
+ if(S.ph==='sm'&&S.r<3)h=`<h2>Směna běží</h2>${S.mode==='pap'?`<p class="lead"><b>Tleskejte přesně do rytmu stroje.</b> Zrychluje. Kdo vypadne z rytmu, sedne si. Po směně zadejte, jak na tom která rodina byla.</p>`:'<p class="lead">Klepejte na přetržené nitě. Na mobilu máte tři vteřiny na přípravu.</p>'}${S.r===2?`<p>${S.ST.des?'<b class="up">Zákon platí: směna je kratší.</b>':'<b class="dn">Směna je dlouhá jako dřív a stroj je rychlejší.</b>'}</p>`:''}${K.some(k=>S.hum[k]&&S.N[k].z<=4)?`<p>Zesláblým se budou zavírat oči: <b>${K.filter(k=>S.hum[k]&&S.N[k].z<=4).map(k=>P[k].j).join(', ')}</b>.</p>`:''}<div id="wt"></div><div id="mn"></div>${dal('Konec směny, výplata',rb())}`;
+ if(S.ph==='po'){const u=kazdy(k=>ucet(S.N,k,S.r,S.ST,S.wage[k],{w:[],c:'',d:''},0)),w=kazdy(k=>u[k].L.reduce((s,x)=>s+Math.max(0,x[1]),0));
+  if(!S.r&&!S.uk)h=`<h2>Výplata</h2><p class="lead">${paper()?'Tolik rodiny za týden vydělaly.':'Na mobilu máte, kolik rodina za týden vydělala a co stojí život.'} <b>Vyjdete s tím?</b> Spočítejte si to.</p><div class="lf">${K.map(k=>`<div style="background:${P[k].c}"><b>${P[k].j}</b>${lidi(doma(k,S.N[k].n))}${paper()?`<br>vyděláno ${sil(w[k])}`:''}</div>`).join('')}</div><p><b>Jídlo na týden:</b> dospělý ${sil(DOSP)}, dítě ${sil(DITE)}.<br><b>Nájem, uhlí a svíčky:</b> ${sil(BYDL)} za celou rodinu.</p>${cit({cz:'Slaninu si schoval, aby si ji ráno znovu ohřál k snídani. Já jsem slaniny moc nedostal. Ani jsem to nečekal',en:'The bacon he would save to warm up again next morning for his breakfast. I did not get much of the bacon: I did not expect it',zd:'William Arnold (narozen 1860) o jídle u dědečka, vzpomínky vydané 1915'})}${dal('Ukázat všechny rodiny')}`;
+  else h=`<h2>Výplata</h2><p class="lead">${S.r===1?'Stroje půl dne stály, vyplácí se jen část mzdy. ':S.ST.pri&&S.r===2?'Stávka přidala všem 3 šilinky. ':''}Plná šířka pruhu je to, co rodina týdně potřebuje na jídlo a bydlení.</p><div class="bs">${K.map(k=>`<div>${fam(k)}<span class="tr"><u style="width:${Math.min(100,w[k]/u[k].nd*100)}%;background:${P[k].c}"></u></span><strong class="nw">${w[k]} / ${u[k].nd}</strong></div>`).join('')}</div>${e.dv.length?`<div class="two">${e.dv.map(x=>cit({cz:x[0],en:x[1],zd:x[2]})).join('')}</div><p class="ask">${e.dq}</p>`:''}${dal('Rodinná rada')}`}
+ if(S.ph==='rad')h=`<div class="tmr" style="justify-content:space-between"><h2>Rodinná rada</h2>${timer()}</div><p>${S.r===3?'Kdo vydrží a kdo se vrátí? Domluvte se nahlas i s ostatními rodinami.':'Kdo ještě půjde do práce a koho podpoříte? Mluvte i s ostatními rodinami, sami to nezměníte.'}</p><div class="tri">${VO[S.r].map(([q])=>{const v=VT[q];return`<div><h3>${v.j}</h3><b>${v.t}</b>${v.cz?`<span><q>${v.cz}</q> <i class="sm" lang="en">${v.en}</i></span>`:''}${v.zd?`<small>${v.zd}</small>`:''}<span class="sm">${v.p}</span></div>`}).join('')}</div><div id="wt"></div><div id="mn"></div>${dal('Vyhodnotit',rb())}`;
+ if(S.ph==='bit')h=`<h2>Jak jste vyšli</h2>${R.msg.map(m=>`<p class="lead">${m}</p>`).join('')}<div class="rv">${K.map(k=>{const q=R.p[k],w=cleni(k,S.r,{}).filter((_,i)=>q.w[i]).map(x=>x.j.split(/[ ,]/)[0]);return`<div>${fam(k)}<span><b>${VT[q.c].j}.</b> ${w.length?`Vydělávat šli i ${w.join(', ')}. `:''}${q.d?`Dar pro ${P[q.d].j}. `:''}${q.nt?`Sousedé přinesli jídlo. `:''}${q.ch?'<mark>Chudobinec</mark>':q.h?'<mark>Hlad</mark>':''}</span><span class="nw">${sg(q.dm,'m')} &nbsp;${sg(q.dz,'z')}</span></div>`}).join('')}</div>${dal('Jak to bylo doopravdy')}`;
+ if(S.ph==='dej')h=`<h2>Jak to bylo doopravdy</h2><div class="src"><p class="lead">${e.h}</p><small>Podle: ${e.hz}</small></div>${dal(S.r<3?`Rok ${EV[S.r+1].rok}`:'Rok 1900: hlasují vnuci')}`;
+ if(S.ph==='vol')h=`<h2>Rok 1900: hlasují vnuci</h2><p class="lead">Kdo měl po tom všem vaši rodinu nejspíš přesvědčit? Odpovídejte za svou postavu, ne za sebe.</p><div class="two">${Object.keys(PR).map(q=>{const v=PR[q];return`<div class="src"><h3><span class="fam" style="background:${v.c};color:${q==='kom'?'#fff':'inherit'}">${v.j}</span></h3><b>${v.t}</b><span class="sm">„${v.cz}“ <i lang="en">${v.en}</i></span><small>${v.zd}</small></div>`}).join('')}</div><div id="wt"></div><div id="mn"></div>${dal('Ukázat výsledky',rb())}`;
+ if(S.ph==='vys'){const a=[...h1().flatMap(k=>hraci(k,'vol').map(v=>({k,...v}))),...(S.bv||[])],nej=q=>{const c={};a.filter(v=>v.p===q).forEach(v=>c[v.d]=(c[v.d]||0)+1);const s=Object.keys(c).sort((x,y)=>c[y]-c[x]);return s.length?`Nejčastější důvod: ${DU[s[0]]}.`:''};
+  h=`<h2>Komu jste uvěřili</h2><div class="vb">${Object.keys(PR).map(q=>{const v=a.filter(x=>x.p===q),m=S.vm[q]||0;return`<div><b class="fam" style="background:${PR[q].c};color:${q==='kom'?'#fff':'inherit'}">${PR[q].j}</b><span class="dt">${v.map((x,i)=>`<i style="background:${P[x.k].c};animation-delay:${i*.06}s" title="${P[x.k].j}"></i>`).join('')}${'<i style="background:#fff"></i>'.repeat(m)}<small>${nej(q)}</small></span><strong>${v.length+m}</strong></div>`}).join('')}</div>
+  <h3>Co mají rodiny za sebou</h3><div class="rv">${K.map(k=>{const n=S.N[k],l=n.log,hl=l.filter(x=>x.h).length,w=l.filter(x=>x.w).length;return`<div>${fam(k)}<span>hlad: <b>${hl}×</b>, vydělávaly i ženy nebo děti: <b>${w}×</b>${n.ch?`, <mark>chudobinec ${n.ch}×</mark>`:''}</span><span class="nw">${ic('z')} <b>${n.z}</b> &nbsp;${ic('n')} <b>${nitky(S.nit,k)}</b></span></div>`}).join('')}</div><p class="ask">Souvisí to, co rodina zažila, s tím, komu uvěřila?</p>${(S.bv||[]).length?'<p class="sm">Hlasy rodin, za které hrál počítač, jsou vylosované podle jejich příběhu.</p>':''}${dal('Jak to bylo dál')}`}
+ if(S.ph==='pot')h=`<h2>Jak to bylo dál</h2><div class="tl">${POT.map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>${cit({cz:'Až vám budu vyprávět svůj příběh, který je s malými obměnami příběhem statisíců mých sousedů z East Endu […], snad začnete chápat',en:'Perhaps as I tell you my story, which, with variations, is the story of hundreds of thousands of my East End neighbours […], you will begin to understand',zd:'Will Thorne, dělník, odborář a socialista, My Life’s Battles, 1925'})}${dal('Otázky na závěr')}`;
+ if(S.ph==='zav')h=`<h2>Co si z toho odnést</h2><ol class="q"><li>Co na životě vaší postavy bylo nejtěžší: dřina, hlad, nejistota, nebo to, že o vás rozhodoval někdo jiný?</li><li>Co sliboval každý ze čtyř směrů a čím mohl lidi přesvědčit?</li><li>Proč v Británii nakonec převážily odbory a zákony, a jinde komunisté?</li><li>Dá se pochopit, proč lidé komunistům uvěřili, a zároveň vědět, k čemu jejich vláda vedla?</li><li>V čem hra zjednodušuje? S kterým pravidlem nesouhlasíte?</li></ol><div class="act"><button class="gh" id="nw2">Hrát znovu</button></div>`;
+ $('pan').innerHTML=h;if(HL[S.ph])wait()}
+function lista(){$('kip').innerHTML=K.map(k=>{const n=S.N[k];return`<div class="kc ${n.z<=4?'lo':''}"><h3 style="background:${P[k].c}">${P[k].j}</h3><div class="z" role="img" aria-label="zdraví ${n.z} z 10">${Array.from({length:10},(_,i)=>`<i class="${i<n.z?'on':''}"></i>`).join('')}</div><p><span>${ic('z')} ${n.z}</span><span>${ic('m')} ${n.m}</span><span>${ic('n')} ${nitky(S.nit,k)}</span></p></div>`}).join('')}
+function save(){store.set('nit2',S)}
+function tryPane(){const on=S.mode==='test'&&S.ph!=='set';$('app').classList.toggle('t',on);$('try').hidden=!on;if(!on){if(tryOff){tryOff();tryOff=null}return}
+  if(!S.hum[tryK])tryK=h1()[0];$('tabs').innerHTML=h1().map(k=>`<button data-t="${k}" aria-pressed="${k===tryK}" style="background:${P[k].c}">${P[k].j}</button>`).join('');
+  if(!tryOff)tryOff=phone($('dev'),bus,{k:tryK,sid:'zk'+tryK})}
+function draw(){$('rd').textContent=['set','lob'].includes(S.ph)?'':['vol','vys','pot','zav'].includes(S.ph)?'Závěr':`${EV[S.r].rok}, ${S.r+1}. kolo ze 4`;$('undo').hidden=!S.old.length;$('new').hidden=S.ph==='set';$('in').className=S.ph==='set'?'tit':'';obloha();lista();pan();save();tryPane();$('pan').scrollTop=0}
+function reset(){stop();stavTicho();const o=S;S=fresh();S.tm=o.tm;S.hum=o.mode==='test'?kazdy(1):o.vyb||o.hum;znam={};if(tryOff){tryOff();tryOff=null}link();draw()}
+function start(m){zvuk();if(m==='mob'&&(PREV||!S.db)){S.need=1;pan();return}
+  S.mode=m;S.need=0;if(!h1().length)S.hum=kazdy(1);if(m==='test'&&h1().length===6)S.hum=kazdy(k=>k==='barn'?1:0);
+  if(m==='mob'){S.kod=String(1000+rnd(9000));S.vyb={...S.hum}}link();go(m==='test'?'ev':'lob')}
+document.addEventListener('click',x=>{const b=x.target.closest('button');if(!b||b.closest('#dev')||document.body.className==='pm')return;const id=b.id,d=b.dataset;
+  if(id!=='new'&&arm){arm=0;$('new').textContent='Nová hra'}
+  if(id==='pre')return filmOpen();if(id==='fp')return filmPause(fpau?0:1);if(id==='fd')return filmGo(fs+1);if(id==='fx'||id==='fz')return filmClose();if(id==='fw')return filmGo(0);
+  if(d.mode)start(d.mode);else if(id==='nx'){zvuk();next()}
+  else if(d.t){tryK=d.t;if(tryOff)tryOff();tryOff=null;tryPane()}
+  else if(d.v){S.vm[d.v]=Math.max(0,(S.vm[d.v]||0)+ +d.n);save();wait()}
+  else if(d.m){const k=d.k;if(d.m==='w')S.mw[k]=+d.c;else{const o=S.mr[k]||(S.mr[k]={w:[0,0,0],c:'',d:''});if(d.m==='p')o.w[+d.c]=o.w[+d.c]?0:1;else o.c=d.c}save();wait()}
+  else if(id==='mt'){S.man=S.man?0:1;pan()}
+  else if(id==='zv'||id==='fm'){mute=mute?0:1;if(mst)mst.gain.value=mute?0:.5;$('zv').textContent=$('fm').textContent=mute?'Zapnout zvuk':'Vypnout zvuk'}
+  else if(id==='tg'){if(T)stop();else{if(left<=0)left=30;T=setInterval(tick,1000)}$('tm').textContent=clock();$('tm').className=left<=10?'low':'';b.textContent=T?'Zastavit čas':'Spustit čas'}
+  else if(id==='undo'){stop();stavTicho();smT=0;const o=S.old.slice(),p=JSON.parse(o.pop()),was=S.mode;p.old=o;p.g=rnd(1e6);K.forEach(k=>S.ord[k].forEach(s=>{if(!p.pl[k][s]){p.pl[k][s]={};p.ord[k].push(s)}}));S=p;left=0;if(S.mode!==was){if(tryOff){tryOff();tryOff=null}link()}draw();pub()}
+  else if(id==='full'||id==='fv'){const q=document;(q.fullscreenElement?q.exitFullscreen():q.documentElement.requestFullscreen?.())?.catch?.(()=>{b.textContent='Zkuste klávesu F11'})}
+  else if(id==='nw2')reset();
+  else if(id==='new'){if(arm||S.ph==='zav'){arm=0;b.textContent='Nová hra';reset()}else{arm=1;b.textContent='Opravdu začít znovu?'}}});
+document.addEventListener('change',x=>{const t=x.target;if(t.closest('#dev')||document.body.className==='pm')return;if(t.dataset.h)S.hum[t.dataset.h]=t.checked?1:0;if(t.id==='tmp')S.tm=t.value;if(t.id.startsWith('d-')){const o=S.mr[t.dataset.k]||(S.mr[t.dataset.k]={w:[0,0,0],c:'',d:''});o.d=t.value}save()});
+document.addEventListener('keydown',e=>{if(document.body.className==='pm'||/INPUT|SELECT/.test(e.target.tagName))return;
+  if(fs>=0){const q={ArrowRight:()=>filmGo(fs+1),PageDown:()=>filmGo(fs+1),ArrowLeft:()=>filmGo(ft<2?fs-1:fs),PageUp:()=>filmGo(ft<2?fs-1:fs),Escape:filmClose}[e.key];if(q){e.preventDefault();q()}return}
+  if(e.key==='PageDown'||e.key==='ArrowRight'){const b=$('nx');if(b){e.preventDefault();b.click()}}});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&fs>=0&&!fpau)filmPause(1)});
+function boot(d){let s=d&&d.ver===2?d:store.get('nit2');S=s&&s.ver===2&&s.N&&s.pl?s:fresh();S.db=DB;if(S.ph==='sm'&&S.r<3)S.ph='ev';S.nit.forEach(x=>znam[x.slice().sort().join()]=1);link();draw();requestAnimationFrame(smycka)}
+// Adresa s kódem hry (#1234) otevře obrazovku pro mobil, jinak se otevře projektor
+const HM=location.hash.match(/^#(\d{4})$/);
+if(HM&&host(DB)){document.body.className='pm';$('app').remove();const el=document.createElement('div');el.id='pm';document.body.append(el);const kod=HM[1];let m=store.get('nitph');if(!m||!m.sid)m={sid:Math.random().toString(36).slice(2,10).padEnd(6,'0')};const b=fire(host(DB),kod,()=>{});
+  phone(el,{put:b.put,on:(p,cb)=>b.on(p,v=>cb(v===null?undefined:v))},{sid:m.sid,k:m.kod===kod&&P.hasOwnProperty(m.k)?m.k:'',onpick:k=>store.set('nitph',{sid:m.sid,kod,k})});store.set('nitph',m)}
+else{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:ital,wght@0,400;0,700;0,800;1,400&display=swap';document.head.append(l);
+  const hot=window.claude?.hot;hot?.snapshot?.(()=>S);if(hot?.ready)hot.ready(boot);else boot(hot?.data)}
+
+}
+</script>
+</body></html>
