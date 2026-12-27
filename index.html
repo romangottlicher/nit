@@ -64,13 +64,8 @@ body.pm{background:#fff}#pm{min-height:100%;height:100%}
 /* směna */
 .sh{height:100%;min-height:400px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#1b1719;color:#fff;font-size:17px;touch-action:none;user-select:none;-webkit-user-select:none;position:relative;overflow:hidden}
 .sh .inf{display:grid;gap:6px;padding:10px 14px}.sh .r{display:flex;justify-content:space-between;font-weight:800}.sh .day{height:8px;background:#443a3d}.sh .day i{display:block;height:100%;background:var(--sun);width:0}
-.sh .st6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:0 6px}.sh .st6 button{border:0;border-radius:0;background:#2b2427;padding:0;position:relative;overflow:hidden;touch-action:none}
-.sh .st6 b{position:absolute;left:50%;top:0;bottom:46px;width:6px;margin-left:-3px;background:repeating-linear-gradient(180deg,#fff 0 14px,#cfc4bd 14px 20px);animation:ni .35s linear infinite}@keyframes ni{to{background-position:0 20px}}
-.sh .st6 u{position:absolute;left:18%;right:18%;bottom:8px;height:40px;background:linear-gradient(90deg,#8a5a34,#d69a63 45%,#7a4c2a);border-radius:4px}
-.sh .st6 .x{background:var(--brick)}.sh .st6 .x b{bottom:auto;height:26%;animation:tr .12s linear infinite alternate}@keyframes tr{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}.sh .st6 .x::after{content:"";position:absolute;left:50%;bottom:46px;width:6px;margin-left:-3px;height:16%;background:#fff;transform:rotate(8deg)}
-.sh .st6 .x em{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--sun);transform-origin:0 0;animation:ca linear both}@keyframes ca{to{transform:scaleX(0)}}
-.sh .st6 .ok{background:#0d7f72}.sh .st6 .no{background:#000}.sh .st6 .no b{opacity:.15}
-.sh .hl{min-height:58px;padding:8px 14px 14px;font-weight:700;text-align:center;font-size:18px}.sh .cd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:#1b1719f2;text-align:center;padding:20px;z-index:3}.sh .cd strong{font:400 96px/1 var(--slab)}.sh .stop b{animation-play-state:paused}
+.sh .st6{position:relative;overflow:hidden;touch-action:none}.sh .st6 canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.sh .hl{min-height:58px;padding:8px 14px 14px;font-weight:700;text-align:center;font-size:18px}.sh .cd{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;background:#1b1719f2;text-align:center;padding:20px;z-index:3}.sh .cd strong{font:400 96px/1 var(--slab)}
 .sh .tma{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:2;animation:un 5.5s ease-in-out infinite}@keyframes un{0%,62%{opacity:0}72%,84%{opacity:.86}94%{opacity:0}}
 @media(min-width:1000px){html,body,#app,#proj{height:100%}#app.t{grid-template-columns:minmax(0,1fr) 376px}#in{height:100%}#pan{min-height:0}#try{overflow:auto}}
 @container (max-width:860px){main{grid-template-columns:minmax(0,1fr)}#sc{height:min(74cqw,460px)}#kip{grid-template-columns:repeat(3,minmax(0,1fr))}.md{grid-template-columns:minmax(0,1fr)}}
@@ -2565,33 +2560,59 @@ const fam=k=>`<b class="fam" style="background:${P[k].c}">${P[k].j}</b>`;
 const kol=n=>n===1?'nit':n>1&&n<5?'nitě':'nití';
 
 // ---------- SMĚNA U STROJE (mobil) ----------
-// Obtížnost: d = délka směny, i = rozestup mezi přetrženími, w = kolik času je na navázání (obojí od začátku ke konci směny, v ms),
-// dv = pravděpodobnost, že po první třetině směny prasknou dvě nitě naráz. Menší čísla u i a w znamenají těžší směnu.
-const SM=[{d:30000,i:[900,430],w:[1450,900],dv:.18},{d:30000,i:[720,200],w:[1200,600],dv:.25,stop:15000},{d:32000,i:[800,430],w:[1350,860],dv:.18}];
+// Nit praskne na krátkém místě a to sjíždí k cívce. Navazuje se klepnutím přímo na prasklinu, klepnutí vedle přetrhne nit tam, kam prst dopadl.
+// Obtížnost: d = délka směny, i = rozestup mezi prasklinami, v = za jak dlouho nit projede celou výškou (obojí od začátku ke konci směny, v ms),
+// dv = pravděpodobnost, že po první třetině směny prasknou dvě nitě naráz, tr = jak silně se stroj otřásá (v bodech). Menší čísla u i a v znamenají těžší směnu.
+const SM=[{d:30000,i:[1000,620],v:[4500,3000],dv:.2,tr:7},{d:30000,i:[800,280],v:[3900,1900],dv:.25,tr:10,stop:15000},{d:32000,i:[940,610],v:[4400,2900],dv:.2,tr:11}];
+// Tempo se přizpůsobuje: každá navázaná nit stroj zrychlí (PRID), každá uteklá ho zpomalí (UBER), nejméně a nejvýš TMIN a TMAX.
+const PRID=1.024,UBER=.87,TMIN=.68,TMAX=2.8;
+const TREF=30; // jak daleko od praskliny (v bodech) se ještě počítá zásah
+// Pokuta v šilincích: 1 za každé dvě uteklé nitě, nejvýš 6, správná odpověď mistrovi jednu smaže
+const trest=(p,o)=>Math.max(0,Math.min(6,Math.floor(p/2))-(o||0));
 const delka=(r,des)=>r===3?0:r===2&&des?20000:SM[r].d;
 const MISTR=['Rychleji!','Nekoukat z okna!','Žádné povídání!','Nitě se samy nenavážou!','Kdo usne, platí!','Stroj na nikoho nečeká!'];
 function smena(el,o){
-  const c=SM[o.r],D=delka(o.r,o.des);let raf=0,t0=0,nx=700,on=1,p=0,ok=0,hl=0,stop=0;const col=[0,1,2,3,4,5].map(()=>({s:0,t:0,w:0}));
-  el.innerHTML=`<div class="sh"><div class="inf"><div class="r"><span id="sh-h">5:30</span><span id="sh-s">Navázáno 0 · uteklo 0</span></div><div class="day"><i id="sh-d"></i></div></div><div class="st6">${col.map((_,i)=>`<button data-i="${i}" aria-label="Nit ${i+1}"><b></b><u></u><em></em></button>`).join('')}</div><div class="hl" id="sh-m">Červená nit praskla: klepněte na ni.</div>${o.unava?'<div class="tma"></div>':''}<div class="cd" id="sh-c"><p>Klepejte jen na přetržené nitě. Kdo sáhne na zdravou, přetrhne ji.</p>${o.unava?'<p>Doma je hlad a nemoc. Budou se vám zavírat oči.</p>':''}<strong>3</strong></div></div>`;
-  const q=s=>el.querySelector(s),bt=[...el.querySelectorAll('.st6 button')],cd=q('#sh-c');
-  const set=(i,s)=>{col[i].s=s;bt[i].className=['','x','ok','no'][s]};
-  const praskni=(i,t)=>{const f=Math.min(1,t/D);col[i].w=c.w[0]+(c.w[1]-c.w[0])*f;col[i].t=t;set(i,1);const e=bt[i].querySelector('em');e.style.animationDuration=col[i].w+'ms'};
-  const skore=()=>{q('#sh-s').textContent=`Navázáno ${ok} · uteklo ${p}`};
-  const hit=i=>{if(!on||!t0||stop)return;const t=performance.now()-t0,x=col[i];if(x.s===1){ok++;set(i,2);x.t=t;skore()}else if(x.s===0&&t>300){praskni(i,t);q('#sh-m').textContent='Zdravou nit jste přetrhli!';hl=t}};
-  const kl=e=>{const i='123456'.indexOf(e.key);if(i>=0&&e.key)hit(i)};
-  bt.forEach((b,i)=>b.onpointerdown=e=>{e.preventDefault();hit(i)});document.addEventListener('keydown',kl);
+  const c=SM[o.r],D=delka(o.r,o.des),nit=[0,1,2,3,4,5].map(()=>({g:[],u:[],z:-1e9,mt:-1e9}));
+  let raf=0,t0=0,tp=0,nx=700,on=1,p=0,ok=0,hl=0,stop=0,po=0,ox=0,oy=0,ot=-1e9,no=D*.22,kr=[],last=null,te=1,st=1,W=0,H=0,zl=-1e9;
+  el.innerHTML=`<div class="sh"><div class="inf"><div class="r"><span id="sh-h">5:30</span><span id="sh-s">Navázáno 0 · uteklo 0</span></div><div class="day"><i id="sh-d"></i></div></div><div class="st6"><canvas id="sh-b" role="img" aria-label="Šest nití u stroje. Klepejte přímo na praskliny."></canvas></div><div class="hl" id="sh-m">Klepněte přímo na prasklinu.</div>${o.unava?'<div class="tma"></div>':''}<div class="cd" id="sh-c"><p>Trefte se přímo na <b>prasklinu</b>, než dojede k cívce. Kdo klepne vedle, přetrhne další nit.</p>${o.unava?'<p>Doma je hlad a nemoc. Budou se vám zavírat oči.</p>':''}<strong>3</strong></div></div>`;
+  const q=s=>el.querySelector(s),cv=q('#sh-b'),g=cv.getContext('2d'),cd=q('#sh-c'),HO=16,DO=54;
+  const vel=()=>{const w=cv.parentElement.clientWidth,h=cv.parentElement.clientHeight,k=Math.min(2,devicePixelRatio||1);if(w===W&&h===H)return;W=w;H=h;cv.width=w*k;cv.height=h*k;g.setTransform(k,0,0,k,0,0)};
+  const sx=i=>(i+.5)*W/6+ox,sy=y=>HO+y*(H-HO-DO)+oy;
+  const skore=()=>{q('#sh-s').textContent=`Navázáno ${ok} · uteklo ${p}`},rekni=(s,t)=>{q('#sh-m').textContent=s;hl=t};
+  const hit=(x,y)=>{if(!on||!t0||stop)return;const t=performance.now()-t0;let b=null,bd=1e9;
+    nit.forEach((n,i)=>n.g.forEach(a=>{const dx=Math.abs(x-sx(i)),dy=Math.abs(y-sy(a.y));if(dx<=W/12+4&&dy<=TREF&&dx+dy<bd){bd=dx+dy;b=[n,a,i]}}));
+    if(b){const[n,a,i]=b;n.g=n.g.filter(z=>z!==a);n.u.push(a.y);kr.push([i,a.y,t]);ok++;te=Math.min(TMAX,te*PRID);if(te>st*1.22){st=te;rekni('Stíháte? Mistr zrychlil stroj!',t)}last=[x,y,t];return skore()}
+    if(last&&t-last[2]<280&&Math.hypot(x-last[0],y-last[1])<60)return;
+    const i=Math.max(0,Math.min(5,Math.floor((x-ox)/(W/6)))),n=nit[i],yn=(y-oy-HO)/(H-HO-DO);if(t<300||t-n.mt<220||yn<0||yn>.96)return;n.mt=t;
+    if(n.g.length<2&&!n.g.some(a=>Math.abs(a.y-yn)<.09)){n.g.push({y:yn});zl=t;navigator.vibrate?.(25);rekni('Vedle! Přetrhli jste další nit.',t)}};
+  const kl=e=>{const i='123456'.indexOf(e.key);if(i<0||!e.key||e.repeat)return;const a=nit[i].g.slice().sort((x,y)=>y.y-x.y)[0];hit(sx(i),sy(a?a.y:.5))};
+  cv.onpointerdown=e=>{e.preventDefault();const r=cv.getBoundingClientRect();hit((e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height)};document.addEventListener('keydown',kl);
   const uklid=()=>{on=0;cancelAnimationFrame(raf);document.removeEventListener('keydown',kl)};
-  const otazka=()=>{uklid();const m=EV[o.r].mq,a=shuf([1,2,3]);cd.hidden=false;cd.innerHTML=`<p>Navázali jste <b>${ok}</b>, uteklo <b>${p}</b>.</p><h2>Mistr se ptá</h2><p>${m[0]}</p><p>Správná odpověď smaže jednu pokutu.</p>${a.map(i=>`<button class="gh" data-a="${i}">${m[i]}</button>`).join('')}`;
-    cd.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;cd.onclick=null;const g=b.dataset.a==='1'?1:0;cd.innerHTML=`<h2>${g?'Správně':'Špatně'}</h2><p>${g?p?'Jedna pokuta je pryč.':'Žádnou pokutu jste neměli.':'Správně bylo: '+m[1]+'.'}</p>`;setTimeout(()=>o.konec({p,t:ok,o:g}),1500)}};
-  const krok=n=>{if(!on)return;const t=n-t0,f=Math.min(1,t/D),mi=330+Math.round(840*f/5)*5;
+  const kresli=t=>{g.fillStyle='#1b1719';g.fillRect(0,0,W,H);const cw=W/6,B=H-DO;
+    nit.forEach((n,i)=>{const x=sx(i),jam=t-n.z<550;g.fillStyle=jam?'#5e1409':i%2?'#2f282b':'#292225';g.fillRect(i*cw+1.5+ox,0,cw-3,H);
+      if(!jam){const rz=n.g.map(a=>sy(a.y)).sort((a,b)=>a-b);let y=0;const usek=(a,b)=>{if(b<=a)return;g.fillStyle='#fff';g.fillRect(x-2.5,a,5,b-a);g.fillStyle='#b9aca2';for(let d=((po*(H-HO-DO))%22)-22;d<b;d+=22){const u=Math.max(a,d),v=Math.min(b,d+7);if(v>u)g.fillRect(x-2.5,u,5,v-u)}};
+        rz.forEach(r=>{usek(y,r-15);y=r+15});usek(y,B+oy);n.u.forEach(a=>{g.fillStyle='#fff';g.beginPath();g.ellipse(x,sy(a),6.5,5,0,0,7);g.fill()});
+        n.g.forEach(a=>{const r=sy(a.y),bl=a.y>.7&&t%240<120,k=Math.sin(t*.03+a.y*9)*3;g.fillStyle=bl?'#ffc62b':'#c4301a';g.beginPath();g.arc(x,r,19,0,7);g.fill();g.strokeStyle='#fff';g.lineWidth=2.6;g.lineCap='round';g.beginPath();g.moveTo(x,r-19);g.quadraticCurveTo(x+k,r-12,x-5+k,r-5);g.moveTo(x,r-19);g.quadraticCurveTo(x-k,r-13,x+5+k,r-8);g.moveTo(x,r+19);g.quadraticCurveTo(x-k,r+12,x+5-k,r+5);g.moveTo(x,r+19);g.quadraticCurveTo(x+k,r+13,x-5-k,r+8);g.stroke()})}
+      const l=g.createLinearGradient(x-cw*.3,0,x+cw*.3,0);l.addColorStop(0,'#8a5a34');l.addColorStop(.45,'#d69a63');l.addColorStop(1,'#7a4c2a');g.fillStyle=l;g.fillRect(x-cw*.3,B+6+oy,cw*.6,40);
+      if(jam){g.strokeStyle='#ff6a4a';g.lineWidth=5;g.beginPath();g.moveTo(x-11,B+15+oy);g.lineTo(x+11,B+37+oy);g.moveTo(x+11,B+15+oy);g.lineTo(x-11,B+37+oy);g.stroke()}});
+    g.fillStyle='#c08a3a';g.fillRect(0,oy-6,W,HO);g.fillStyle='#ffe2a0';g.fillRect(0,oy-2,W,2);
+    kr=kr.filter(([i,y,s])=>{const u=(t-s)/320;if(u>=1)return 0;g.globalAlpha=1-u;g.strokeStyle='#2fd6c3';g.lineWidth=4;g.beginPath();g.arc(sx(i),sy(y),14+u*24,0,7);g.stroke();g.globalAlpha=1;return 1});
+    if(t-zl<160){g.fillStyle='#c4301a55';g.fillRect(0,0,W,H)}};
+  const otazka=()=>{uklid();const m=EV[o.r].mq,a=shuf([1,2,3]);cd.hidden=false;cd.innerHTML=`<p>Navázali jste <b>${ok}</b>, uteklo <b>${p}</b>. Za každé dvě uteklé je pokuta 1 šilink.</p><h2>Mistr se ptá</h2><p>${m[0]}</p><p>Správná odpověď smaže jednu pokutu.</p>${a.map(i=>`<button class="gh" data-a="${i}">${m[i]}</button>`).join('')}`;
+    cd.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;cd.onclick=null;const g=b.dataset.a==='1'?1:0;cd.innerHTML=`<h2>${g?'Správně':'Špatně'}</h2><p>${g?p>1?'Jedna pokuta je pryč.':'Žádnou pokutu jste neměli.':'Správně bylo: '+m[1]+'.'}</p>`;setTimeout(()=>o.konec({p,t:ok,o:g}),1500)}};
+  const krok=n=>{if(!on)return;vel();const t=n-t0,dt=Math.min(60,Math.max(0,t-tp)),f=Math.min(1,t/D),mi=330+Math.round(840*f/5)*5;tp=t;
     q('#sh-h').textContent=`${Math.floor(mi/60)}:${String(mi%60).padStart(2,'0')}`;q('#sh-d').style.width=f*100+'%';
-    if(c.stop&&t>c.stop){if(!stop){stop=t;col.forEach((_,i)=>set(i,0));q('.st6').classList.add('stop');q('#sh-m').textContent='Stroj stojí. Nejsou objednávky, zbytek dne vám nikdo nezaplatí.'}if(t>stop+3600)return otazka()}
-    else{col.forEach((x,i)=>{if(x.s===1&&t-x.t>x.w){p++;x.t=t;set(i,3);skore();navigator.vibrate?.(40)}else if(x.s===2&&t-x.t>260)set(i,0);else if(x.s===3&&t-x.t>650)set(i,0)});
-      if(t>nx&&t<D-900){const z=col.map((x,i)=>x.s===0?i:-1).filter(i=>i>=0);for(let q=f>.3&&Math.random()<c.dv?2:1;q>0&&z.length;q--)praskni(z.splice(rnd(z.length),1)[0],t);nx=t+(c.i[0]+(c.i[1]-c.i[0])*f)*(.75+Math.random()*.5)}
-      if(t-hl>4500){hl=t;q('#sh-m').textContent=MISTR[rnd(MISTR.length)]}
+    if(c.stop&&t>c.stop){if(!stop){stop=t;ox=oy=0;nit.forEach(x=>{x.g=[];x.u=[]});rekni('Stroj stojí. Nejsou objednávky, zbytek dne vám nikdo nezaplatí.',t)}if(t>stop+3600)return otazka()}
+    else{const s=dt/(c.v[0]+(c.v[1]-c.v[0])*f)*te;po+=s;
+      nit.forEach(x=>{x.u=x.u.map(y=>y+s).filter(y=>y<1);x.g=x.g.filter(a=>{a.y+=s;if(a.y<1)return 1;p++;te=Math.max(TMIN,te*UBER);st=Math.min(st,te);x.z=t;skore();navigator.vibrate?.(40);return 0})});
+      if(t>nx&&t<D-1500){const z=nit.filter(x=>x.g.length<2&&t-x.z>550&&!x.g.some(a=>a.y<.6));for(let q=f>.3&&Math.random()<c.dv?2:1;q>0&&z.length;q--)z.splice(rnd(z.length),1)[0].g.push({y:.03+Math.random()*.4});nx=t+(c.i[0]+(c.i[1]-c.i[0])*f)/te*(.75+Math.random()*.5)}
+      if(t>no){ot=t;no=t+4200+Math.random()*2600;rekni('Stroj se otřásá!',t)}
+      const e=TICHO()?0:Math.max(0,Math.sin(Math.min(1,(t-ot)/1700)*Math.PI))*c.tr;ox=Math.sin(t*.021)*e;oy=Math.sin(t*.033)*e*.7;
+      if(t-hl>4500)rekni(MISTR[rnd(MISTR.length)],t);
       if(t>=D)return otazka()}
-    raf=requestAnimationFrame(krok)};
+    kresli(t);raf=requestAnimationFrame(krok)};
   let n=3;const od=setInterval(()=>{if(!on)return clearInterval(od);n--;if(n>0)cd.querySelector('strong').textContent=n;else{clearInterval(od);cd.hidden=true;t0=performance.now();raf=requestAnimationFrame(krok)}},1000);
+  /*TEST*/
   return{konec(){clearInterval(od);uklid()}}}
 
 // ---------- MOBIL ŽÁKA ----------
@@ -2610,9 +2631,9 @@ function phone(el,bus,opt){
   const stav=()=>`<p>${ic('z')} zdraví &nbsp; ${ic('m')} úspory v šilincích &nbsp; ${ic('n')} nitě k jiným rodinám</p><p>Když máte hlad, soused na niti vám přidá jídlo za 3 šilinky a jeho to stojí 1. Pomůže, jen když sám nehladoví, a nejvýš dva sousedé. V nemoci vás má kdo ošetřit.</p>`;
   function body(){const r=V.r,ph=V.ph;
     if(ph==='lob'||ph==='set')return`<p>${P[k].kdo}</p>${stav()}<p class="msg">Jste ve hře. Domluvte se s ostatními z rodiny a sledujte plátno.</p>`;
-    if(ph==='ev')return`<h2>${EV[r].t}</h2>${r?'':`<p>${P[k].kdo}</p><p>Doma ${V.F.n<5?'jsou':'je jich'} ${V.F.n}: ${P[k].cl.slice(0,V.F.n).map(x=>x[0]).join(', ')}.</p>${stav()}`}<p>Čtěte na plátně, co se stalo a co o tom říká pramen. ${r<3?'Mistr se na to po směně zeptá.':''}</p>`;
+    if(ph==='ev')return`<h2>${EV[r].t}</h2>${r?'':`<p>${P[k].kdo}</p><p>Doma ${V.F.n<5?'jsou':'je jich'} ${V.F.n}: ${P[k].cl.slice(0,V.F.n).map(x=>x[0]).join(', ')}.</p>${stav()}`}<p>Čtěte na plátně, co se stalo a co o tom říká pramen. ${r<3?'Mistr se na to po směně zeptá.':''}</p>${r<3?'<p><b>Pak začne směna.</b> Nit praskne na krátkém místě a to sjíždí dolů k cívce. Klepněte přímo na prasklinu. Když klepnete vedle, přetrhnete další nit.</p>':''}`;
     if(ph==='sm'&&r===3)return`<h2>Brána je zavřená</h2><p>Dnes tu není co navazovat. Mzda je 0 šilinků.</p>`;
-    if(ph==='sm'){const x=f.sm;return x?`<h2>Směna skončila</h2><p>Navázali jste <b>${x.t}</b>, uteklo <b>${x.p}</b>.</p><p>Vaše pokuta: <b>${sil(Math.max(0,Math.min(6,x.p)-x.o))}</b>. Mzdu rodiny strhne průměr pokut všech jejích členů.</p>${odesl('Odesláno. Čeká se na ostatní.')}`:''}
+    if(ph==='sm'){const x=f.sm;return x?`<h2>Směna skončila</h2><p>Navázali jste <b>${x.t}</b>, uteklo <b>${x.p}</b>.</p><p>Vaše pokuta: <b>${sil(trest(x.p,x.o))}</b>. Mzdu rodiny strhne průměr pokut všech jejích členů.</p>${odesl('Odesláno. Čeká se na ostatní.')}`:''}
     if(ph==='po'){const u=ucet({[k]:V.F},k,r,V.ST,V.w,{w:[],c:'',d:''},0);return`<h2>Výplata</h2>${uc(u.L,null,'')}<p><b>Vyjdete s tím?</b> Spočítejte si to.${V.F.m?` V úsporách máte ${sil(V.F.m)}.`:' Úspory už nemáte.'}</p>`}
     if(ph==='rad'){const o=f.roz,c=cleni(k,r,V.ST,V.F.n),vol=VO[r].map(x=>x[0]),u=ucet({[k]:V.F},k,r,V.ST,V.w,{w:o.w,c:o.c||(r===3?'':'nic'),d:o.d},2),b=V.F.m+u.s,sou=(V.sou||'').split(' '),h=b<0?hlad(-b):0;
       return`<h2>Rodinná rada</h2><p>Mluvte spolu i s ostatními rodinami. Každý hlasuje sám a platí většina.</p>
@@ -2939,7 +2960,7 @@ const MAXC=6,strop=()=>{const m=Math.min(...K.filter(k=>(S.vyb||S.hum)[k]).map(p
 // Kolik lidí žije v rodině: podle počtu hráčů, nejméně 3 a nejvýš 8. Bez mobilů a u rodin, za které hraje počítač, 5.
 const velikost=k=>S.mode==='mob'&&S.hum[k]&&pocet(k)?Math.max(3,Math.min(8,pocet(k))):5;
 const HL={rad:'roz',sm:'sm',vol:'vol'};
-function pokuta(k){const a=hraci(k,'sm');if(a.length)return a.reduce((s,x)=>s+Math.max(0,Math.min(6,x.p)-x.o),0)/a.length;if(S.mw[k]!==undefined)return S.mw[k];return S.hum[k]?3:1+rnd(5)}
+function pokuta(k){const a=hraci(k,'sm');if(a.length)return a.reduce((s,x)=>s+trest(x.p,x.o),0)/a.length;if(S.mw[k]!==undefined)return S.mw[k];return S.hum[k]?3:1+rnd(5)}
 const mzda=(k,p)=>maxMzda(k,S.r,S.N[k].n)-Math.round(p*(k==='dunn'?.5:1));
 function views(){const o={_:{ph:S.ph,r:S.r,g:S.g,hum:S.vyb||S.hum,n:kazdy(pocet),max:strop()}},N=kazdy(k=>[S.N[k].m,S.N[k].z]);
   K.forEach(k=>{const n=S.N[k],h=S.ph==='rad'?hraci(k,'roz').map(x=>clean(x,k,S.r)):[];let hl=null;if(h.length){hl={n:h.length,w:cleni(k,S.r,S.ST).map((_,i)=>h.filter(x=>x.w[i]).length),c:{}};h.forEach(x=>hl.c[x.c]=(hl.c[x.c]||0)+1)}
@@ -2983,7 +3004,7 @@ const cit=e=>`<div class="src"><q>${e.cz}</q><i lang="${e.l||'en'}">${e.en}</i><
 const dal=(t,x='')=>`<div class="act"><button class="go" id="nx">${t}</button>${x}</div>`,rb=()=>S.mode==='pap'?'':`<button class="gh" id="mt">${S.man?'Skrýt ruční zadání':'Zadat ručně'}</button>`;
 function pan(){const e=EV[S.r],R=S.res;let h='';
  if(S.ph==='set')h=`<h2>Anglie 1833 až 1853</h2><p class="lead">Šest rodin začíná v továrním městě Millbridge. Jak se tu bude žít, zjistí každá sama.</p>
- <div class="ru"><p><b>Směna:</b> každý na svém mobilu navazuje přetržené nitě. Stroj zrychluje a za nitě, které utečou, je pokuta.</p><p><b>Výplata:</b> mzda rodiny se počítá z průměru všech jejích členů. Platí se z ní nájem a jídlo pro všechny, kdo jsou doma.</p><p><b>Rodinná rada:</b> co uděláte dál a koho podpoříte? Hlasuje každý, platí většina.</p><p><b>Nitě mezi domy:</b> spojí vás s tím, komu pomůžete. Soused na niti vám pomůže v hladu i v nemoci, ale jen když sám nehladoví. Nit platí v každém kole, dokud se nepřetrhne.</p></div>
+ <div class="ru"><p><b>Směna:</b> každý na svém mobilu navazuje přetržené nitě. Kdo klepne vedle, přetrhne další. Za nitě, které utečou, je pokuta.</p><p><b>Výplata:</b> mzda rodiny se počítá z průměru všech jejích členů. Platí se z ní nájem a jídlo pro všechny, kdo jsou doma.</p><p><b>Rodinná rada:</b> co uděláte dál a koho podpoříte? Hlasuje každý, platí většina.</p><p><b>Nitě mezi domy:</b> spojí vás s tím, komu pomůžete. Soused na niti vám pomůže v hladu i v nemoci, ale jen když sám nehladoví. Nit platí v každém kole, dokud se nepřetrhne.</p></div>
  <div class="act" style="margin:0"><button class="go" id="pre">Pustit předehru</button><span>Film se zvukem, necelé 2 minuty.</span></div>
  <div class="md"><button data-mode="test" style="background:#4fd6c6"><b>Vyzkoušet hned</b>S jedním mobilem vedle plátna, zbytek hraje počítač.</button><button data-mode="mob" style="background:#ffc62b"><b>Hrát s mobily</b>Každý žák na svém, připojí se QR kódem.</button><button data-mode="pap" style="background:#ff93bb"><b>Hrát bez mobilů</b>Směna se tleská, rozhodnutí zadá učitel.</button></div>
  ${S.need?`<div class="src"><b>V náhledu v Claude se mobily nepřipojí.</b><span>Hra k tomu musí běžet na vlastní adrese, stejně jako Čí budou Andy na GitHubu. Tady si ji můžete vyzkoušet s jedním mobilem vedle plátna.</span></div>`:''}
@@ -2994,7 +3015,7 @@ function pan(){const e=EV[S.r],R=S.res;let h='';
   h=`<h2>Připojte se mobilem</h2><div class="lob"><div id="qr">${q}</div><div><p>Každý na svém. Naskenujte kód a vyberte si rodinu. Hra vám dá postavu.</p><p class="sm" style="overflow-wrap:anywhere">${url}</p><p class="dn" id="net">${stavTxt}</p></div></div><div class="lf">${K.map(k=>`<div style="background:${P[k].c}"><b>${P[k].j}</b>${!S.hum[k]?'hraje počítač':pocet(k)>=strop()?'plno: '+pocet(k):pocet(k)?`hráčů: ${pocet(k)} z ${strop()}`:'zatím nikdo'}</div>`).join('')}</div>${dal('Začít hru','<button class="gh" id="pre">Pustit předehru</button><span class="sm">Za rodinu, ke které se nikdo nepřipojí, bude hrát počítač. Kdo přijde pozdě, připojí se kdykoli stejným kódem.</span>')}`}
  if(S.ph==='ev')h=`<h2>${e.rok}: ${e.t}</h2><p class="lead">${e.d}</p>${e.cz2?`<div class="two">${cit(e)}${cit({cz:e.cz2,en:e.en2,zd:e.zd2})}</div>`:cit(e)}<p class="ask">${e.q}</p>${dal(S.r<3?'Pustit stroje':'Jít ke bráně')}`;
  if(S.ph==='sm'&&S.r===3)h=`<h2>Ticho</h2><p class="lead">Brána je zamčená a stroje stojí. Žádná směna, žádná výplata. V ulicích Millbridge zůstaly tisíce lidí.</p>${dal('Svolat rodinnou radu')}`;
- if(S.ph==='sm'&&S.r<3)h=`<h2>Směna běží</h2>${S.mode==='pap'?`<p class="lead"><b>Tleskejte přesně do rytmu stroje.</b> Zrychluje. Kdo vypadne z rytmu, sedne si. Po směně zadejte, jak na tom která rodina byla.</p>`:'<p class="lead">Klepejte na přetržené nitě. Na mobilu máte tři vteřiny na přípravu.</p>'}${S.r===2?`<p>${S.ST.des?'<b class="up">Zákon platí: směna je kratší.</b>':'<b class="dn">Směna je dlouhá jako dřív a stroj je rychlejší.</b>'}</p>`:''}${K.some(k=>S.hum[k]&&S.N[k].z<=4)?`<p>Zesláblým se budou zavírat oči: <b>${K.filter(k=>S.hum[k]&&S.N[k].z<=4).map(k=>P[k].j).join(', ')}</b>.</p>`:''}<div id="wt"></div><div id="mn"></div>${dal('Konec směny, výplata',rb())}`;
+ if(S.ph==='sm'&&S.r<3)h=`<h2>Směna běží</h2>${S.mode==='pap'?`<p class="lead"><b>Tleskejte přesně do rytmu stroje.</b> Zrychluje. Kdo vypadne z rytmu, sedne si. Po směně zadejte, jak na tom která rodina byla.</p>`:'<p class="lead"><b>Trefte se přímo na prasklinu</b>, než dojede k cívce. Kdo klepne vedle, přetrhne další nit. Kdo stíhá, tomu mistr zrychlí stroj.</p>'}${S.r===2?`<p>${S.ST.des?'<b class="up">Zákon platí: směna je kratší.</b>':'<b class="dn">Směna je dlouhá jako dřív a stroj je rychlejší.</b>'}</p>`:''}${K.some(k=>S.hum[k]&&S.N[k].z<=4)?`<p>Zesláblým se budou zavírat oči: <b>${K.filter(k=>S.hum[k]&&S.N[k].z<=4).map(k=>P[k].j).join(', ')}</b>.</p>`:''}<div id="wt"></div><div id="mn"></div>${dal('Konec směny, výplata',rb())}`;
  if(S.ph==='po'){const u=kazdy(k=>ucet(S.N,k,S.r,S.ST,S.wage[k],{w:[],c:'',d:''},0)),w=kazdy(k=>u[k].L.reduce((s,x)=>s+Math.max(0,x[1]),0));
   if(!S.r&&!S.uk)h=`<h2>Výplata</h2><p class="lead">${paper()?'Tolik rodiny za týden vydělaly.':'Na mobilu máte, kolik rodina za týden vydělala a co stojí život.'} <b>Vyjdete s tím?</b> Spočítejte si to.</p><div class="lf">${K.map(k=>`<div style="background:${P[k].c}"><b>${P[k].j}</b>${lidi(doma(k,S.N[k].n))}${paper()?`<br>vyděláno ${sil(w[k])}`:''}</div>`).join('')}</div><p><b>Jídlo na týden:</b> dospělý ${sil(DOSP)}, dítě ${sil(DITE)}.<br><b>Nájem, uhlí a svíčky:</b> ${sil(BYDL)} za celou rodinu.</p>${cit({cz:'Slaninu si schoval, aby si ji ráno znovu ohřál k snídani. Já jsem slaniny moc nedostal. Ani jsem to nečekal',en:'The bacon he would save to warm up again next morning for his breakfast. I did not get much of the bacon: I did not expect it',zd:'William Arnold (narozen 1860) o jídle u dědečka, vzpomínky vydané 1915'})}${dal('Ukázat všechny rodiny')}`;
   else h=`<h2>Výplata</h2><p class="lead">${S.r===1?'Stroje půl dne stály, vyplácí se jen část mzdy. ':S.ST.pri&&S.r===2?'Stávka přidala všem 6 šilinků. ':''}<b>Barevná část</b> je to, co rodina vydělala. <b>Šedá</b> je to, co jí chybí na jídlo a bydlení.</p><div class="bs">${K.map(k=>`<div>${fam(k)}<span class="tr"><u style="width:${Math.min(100,w[k]/u[k].nd*100)}%;background:${P[k].c}"></u></span><strong class="nw">${w[k]} / ${u[k].nd}</strong></div>`).join('')}</div>${e.dv.length?`<div class="two">${e.dv.map(x=>cit({cz:x[0],en:x[1],zd:x[2]})).join('')}</div><p class="ask">${e.dq}</p>`:''}${dal('Rodinná rada')}`}
